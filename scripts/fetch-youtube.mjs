@@ -45,8 +45,12 @@ async function main() {
     };
   }).filter((e) => e.id && !/\/shorts\//.test(e.url));
   if (!entries.length) throw new Error('feed had no entries');
-  await writeFile(OUT, JSON.stringify(entries, null, 2) + '\n');
-  console.log(`episodes: ${entries.length} (channel ${id})`);
+  // YouTube の RSS は最新15本だけなので、公開中の前回分と合わせて古い回も残す
+  const live = await fetch(LIVE, { headers: UA }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  const byId = new Map([...(Array.isArray(live) ? live : []), ...entries].map((e) => [e.id, e]));
+  const all = [...byId.values()].sort((x, y) => y.published.localeCompare(x.published));
+  await writeFile(OUT, JSON.stringify(all, null, 2) + '\n');
+  console.log(`episodes: ${all.length} (feed ${entries.length}, channel ${id})`);
 }
 
 // 取れなかったときは、公開中のサイトにある前回分を使う（空のページにしないため）
