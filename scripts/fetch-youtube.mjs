@@ -6,6 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 const HANDLE = 'noisystudyroom';
 const CHANNEL_ID = 'UC_ihAbpMfL2QHORvJuUvITg'; // @noisystudyroom（チャンネルページを読まずに済むよう固定）
 const LIVE = 'https://hatoiro.github.io/data/episodes.json'; // 公開中のサイトに置いてある前回分
+const EXTRA = new URL('../src/data/episodes-extra.json', import.meta.url); // RSS から外れた古い回（手で足す）
 const OUT = new URL('../src/data/episodes.json', import.meta.url);
 const UA = { 'user-agent': 'Mozilla/5.0 (site build; +https://hatoiro.github.io)' , 'accept-language': 'ja,en;q=0.8' };
 
@@ -18,6 +19,15 @@ async function channelId() {
   const m = html.match(/"externalId":"(UC[\w-]{22})"/) || html.match(/"channelId":"(UC[\w-]{22})"/) || html.match(/channel\/(UC[\w-]{22})/);
   if (!m) throw new Error('channel id not found');
   return m[1];
+}
+
+// 1本の動画のタイトル（oEmbed）と公開日（動画ページ）を取る
+async function oneVideo(vid) {
+  const url = `https://www.youtube.com/watch?v=${vid}`;
+  const o = await (await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`, { headers: UA })).json();
+  const html = await (await fetch(url, { headers: UA })).text().catch(() => '');
+  const d = (html.match(/itemprop="datePublished" content="([^"]+)"/) || html.match(/"publishDate":"([^"]+)"/) || html.match(/"uploadDate":"([^"]+)"/) || [])[1] || '';
+  return { id: vid, title: o.title, published: d, thumbnail: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`, url };
 }
 
 async function feed(id) {
@@ -48,7 +58,14 @@ async function main() {
   // YouTube の RSS は最新15本だけなので、公開中の前回分と合わせて古い回も残す
   const live = await fetch(LIVE, { headers: UA }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   const byId = new Map([...(Array.isArray(live) ? live : []), ...entries].map((e) => [e.id, e]));
-  const all = [...byId.values()].sort((x, y) => y.published.localeCompare(x.published));
+  // 手で足した古い回：まだ一覧にない／タイトルが取れていないものだけ、YouTube から取る
+  const extra = JSON.parse(await readFile(EXTRA, 'utf8').catch(() => '{}')).ids ?? [];
+  for (const vid of extra) {
+    if (byId.get(vid)?.title) continue;
+    const e = await oneVideo(vid).catch(() => null);
+    if (e) byId.set(vid, e);
+  }
+  const all = [...byId.values()].sort((x, y) => (y.published || '').localeCompare(x.published || ''));
   await writeFile(OUT, JSON.stringify(all, null, 2) + '\n');
   console.log(`episodes: ${all.length} (feed ${entries.length}, channel ${id})`);
 }
