@@ -4,6 +4,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const HANDLE = 'noisystudyroom';
+const CHANNEL_ID = 'UC_ihAbpMfL2QHORvJuUvITg'; // @noisystudyroom（チャンネルページを読まずに済むよう固定）
+const LIVE = 'https://hatoiro.github.io/data/episodes.json'; // 公開中のサイトに置いてある前回分
 const OUT = new URL('../src/data/episodes.json', import.meta.url);
 const UA = { 'user-agent': 'Mozilla/5.0 (site build; +https://hatoiro.github.io)' , 'accept-language': 'ja,en;q=0.8' };
 
@@ -11,15 +13,26 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&g
 
 async function channelId() {
   if (process.env.YT_CHANNEL_ID) return process.env.YT_CHANNEL_ID;
+  if (CHANNEL_ID) return CHANNEL_ID;
   const html = await (await fetch(`https://www.youtube.com/@${HANDLE}`, { headers: UA })).text();
   const m = html.match(/"externalId":"(UC[\w-]{22})"/) || html.match(/"channelId":"(UC[\w-]{22})"/) || html.match(/channel\/(UC[\w-]{22})/);
   if (!m) throw new Error('channel id not found');
   return m[1];
 }
 
+async function feed(id) {
+  // 失敗しても数回やり直す（YouTube はたまにエラーを返す）
+  for (let i = 0; i < 3; i++) {
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, { headers: UA });
+    if (res.ok) return res.text();
+    await new Promise((r) => setTimeout(r, 3000 * (i + 1)));
+  }
+  throw new Error('feed request failed');
+}
+
 async function main() {
   const id = await channelId();
-  const xml = await (await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, { headers: UA })).text();
+  const xml = await feed(id);
   const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => {
     const pick = (re) => (e.match(re) || [])[1] || '';
     const vid = pick(/<yt:videoId>([^<]+)<\/yt:videoId>/);
@@ -36,7 +49,17 @@ async function main() {
   console.log(`episodes: ${entries.length} (channel ${id})`);
 }
 
-main().catch(async (err) => {
+// 取れなかったときは、公開中のサイトにある前回分を使う（空のページにしないため）
+async function fallback(err) {
+  try {
+    const live = await (await fetch(LIVE, { headers: UA })).json();
+    if (Array.isArray(live) && live.length) {
+      await writeFile(OUT, JSON.stringify(live, null, 2) + '\n');
+      return console.warn(`episodes: used the live site's copy (${live.length}) — ${err.message}`);
+    }
+  } catch {}
   const old = await readFile(OUT, 'utf8').catch(() => '[]');
   console.warn(`episodes: kept existing file (${JSON.parse(old).length} entries) — ${err.message}`);
-});
+}
+
+main().catch(fallback);

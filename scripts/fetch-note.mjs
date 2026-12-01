@@ -45,6 +45,13 @@ async function main() {
 }
 
 main().catch(async (err) => {
+  try {
+    const live = await (await fetch('https://hatoiro.github.io/data/notes.json', { headers: UA })).json();
+    if (Array.isArray(live) && live.length) {
+      await writeFile(OUT, JSON.stringify(live, null, 2) + '\n');
+      return console.warn(`notes: used the live site's copy (${live.length}) — ${err.message}`);
+    }
+  } catch {}
   const old = await readFile(OUT, 'utf8').catch(() => '[]');
   console.warn(`notes: kept existing file (${JSON.parse(old).length} items) — ${err.message}`);
 });
