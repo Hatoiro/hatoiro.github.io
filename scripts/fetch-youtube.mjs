@@ -24,7 +24,11 @@ async function channelId() {
 // 1本の動画のタイトル（oEmbed）と公開日（動画ページ）を取る
 async function oneVideo(vid) {
   const url = `https://www.youtube.com/watch?v=${vid}`;
-  const o = await (await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`, { headers: UA })).json();
+  let o = {};
+  for (let i = 0; i < 3 && !o.title; i++) {
+    const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(url)}`, { headers: UA });
+    if (r.ok) o = await r.json(); else await new Promise((res) => setTimeout(res, 3000 * (i + 1)));
+  }
   const html = await (await fetch(url, { headers: UA })).text().catch(() => '');
   const d = (html.match(/itemprop="datePublished" content="([^"]+)"/) || html.match(/"publishDate":"([^"]+)"/) || html.match(/"uploadDate":"([^"]+)"/) || [])[1] || '';
   return { id: vid, title: o.title, published: d, thumbnail: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`, url };
@@ -58,14 +62,21 @@ async function main() {
   // YouTube の RSS は最新15本だけなので、公開中の前回分と合わせて古い回も残す
   const live = await fetch(LIVE, { headers: UA }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   const byId = new Map([...(Array.isArray(live) ? live : []), ...entries].map((e) => [e.id, e]));
-  // 手で足した古い回：まだ一覧にない／タイトルが取れていないものだけ、YouTube から取る
+  // 手で足した古い回：ID だけ、または { id, title, published } で書ける。足りない情報だけ YouTube から取る
   const extra = JSON.parse(await readFile(EXTRA, 'utf8').catch(() => '{}')).ids ?? [];
-  for (const vid of extra) {
-    if (byId.get(vid)?.title) continue;
-    const e = await oneVideo(vid).catch(() => null);
-    if (e) byId.set(vid, e);
+  for (const x of extra) {
+    const want = typeof x === 'string' ? { id: x } : x;
+    const have = byId.get(want.id) ?? {};
+    let got = {};
+    if (!(want.title || have.title) || !(want.published || have.published)) got = (await oneVideo(want.id).catch(() => null)) ?? {};
+    const e = { ...have, ...Object.fromEntries(Object.entries(got).filter(([, v]) => v)), ...want };
+    e.url ||= `https://www.youtube.com/watch?v=${want.id}`;
+    e.thumbnail ||= `https://i.ytimg.com/vi/${want.id}/hqdefault.jpg`;
+    if (e.title) byId.set(want.id, e);
+    await new Promise((r) => setTimeout(r, 1500)); // 続けて取りに行くと断られるので間をあける
   }
-  const all = [...byId.values()].sort((x, y) => (y.published || '').localeCompare(x.published || ''));
+  const no = (e) => Number((e.title.match(/#(\d+)/) || [])[1] || 0);
+  const all = [...byId.values()].sort((x, y) => (x.published && y.published ? y.published.localeCompare(x.published) : no(y) - no(x)));
   await writeFile(OUT, JSON.stringify(all, null, 2) + '\n');
   console.log(`episodes: ${all.length} (feed ${entries.length}, channel ${id})`);
 }
