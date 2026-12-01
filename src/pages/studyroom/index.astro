@@ -6,7 +6,7 @@ import { podcast } from '../../data/site';
 import episodes from '../../data/episodes.json';
 type Ep = { id: string; title: string; published: string; thumbnail: string; url: string };
 const eps = episodes as Ep[];
-const fmt = (d: string) => d.slice(0, 10).replaceAll('-', '.');
+const fmt = (d?: string) => (d ? d.slice(0, 10).replaceAll('-', '.') : '');
 ---
 <Base title="noisy studyroom" description={`${podcast.name} — ${podcast.tagline}${podcast.about}`}>
   <SiteHeader />

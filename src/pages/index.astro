@@ -14,7 +14,7 @@ type Ep = { id: string; title: string; published: string; thumbnail: string; url
 const eps = episodes as Ep[];
 const latest = eps[0];
 const recent = eps.slice(1, 5);
-const fmt = (d: string) => d ? d.slice(0, 10).replaceAll('-', '.') : '';
+const fmt = (d?: string) => d ? d.slice(0, 10).replaceAll('-', '.') : '';
 const covers = photos.covers as Record<string, string>;
 const workImages = (photos as { works?: Record<string, { thumb: string; full: string; title: string }[]> }).works ?? {};
 const ytId = (u = '') => (u.match(/(?:v=|youtu\.be\/|\/live\/|\/shorts\/|\/embed\/)([\w-]{11})/) || [])[1];
