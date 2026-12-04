@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Dictation プライバシーポリシー / Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Murecho:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon-32.png">
+<style>
+  body { margin: 0; background: #F3EFE6; color: #111010; font: 15px/1.9 "Murecho", -apple-system, "Hiragino Sans", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 22px 88px; }
+  h1 { font-size: 26px; font-weight: 900; letter-spacing: .01em; }
+  h2 { font-size: 18px; font-weight: 700; margin-top: 36px; border-left: 4px solid #B5341C; padding-left: 10px; }
+  h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  a { color: #B5341C; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #d8d1c3; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #e9e3d6; }
+  .muted { color: #5f5a52; font-size: 14px; }
+  .back { font-size: 13px; }
+  hr { border: none; border-top: 1px solid #d8d1c3; margin: 56px 0; }
+</style>
+</head>
+<body>
+<main>
+<p class="back"><a href="https://hatoiro.github.io/">← hatoiro.github.io</a></p>
+<h1>Movie Dictation プライバシーポリシー</h1>
+<p class="muted">最終更新日: 2026年12月4日</p>
+
+<p>Movie Dictation(以下「本拡張機能」)は、動画の英語字幕を使って穴埋めディクテーションを行う Chrome 拡張機能です。本ポリシーは、本拡張機能が扱う情報とその取り扱いを説明します。</p>
+
+<h2>1. 開発者が収集する情報</h2>
+<p>開発者は、利用者の個人情報・閲覧履歴・利用状況を一切収集しません。本拡張機能は開発者が管理するサーバーを持たず、解析ツールや広告も使用しません。</p>
+
+<h2>2. 本拡張機能が扱う情報と送信先</h2>
+<table>
+  <tr><th>情報</th><th>用途</th><th>送信先・保存先</th></tr>
+  <tr><td>対応サイト(YouTube・Netflix・Prime Video)の動画に表示中の英語字幕の一文</td><td>和訳の表示</td><td>利用者自身が登録した DeepL API(DeepL SE)</td></tr>
+  <tr><td>字幕中の単語と、その単語を含む一文(文脈)</td><td>単語の意味の表示</td><td>利用者自身が登録した DeepL API(DeepL SE)</td></tr>
+  <tr><td>字幕中の英単語(単語のみ)</td><td>難しい単語かどうかの判定(単語の使用頻度の取得)</td><td>Datamuse API(api.datamuse.com)</td></tr>
+  <tr><td>DeepL API キー</td><td>DeepL API の利用</td><td>利用者のブラウザ内(拡張機能のストレージ)にのみ保存。DeepL への認証にのみ使用</td></tr>
+  <tr><td>出題の設定</td><td>設定の保持</td><td>利用者のブラウザ内にのみ保存</td></tr>
+  <tr><td>間違えた単語・入力内容・その文と和訳・動画ページのタイトル・日時</td><td>復習用の記録と CSV 書き出し</td><td>利用者のブラウザ内(各サイトのローカルストレージ)にのみ保存</td></tr>
+</table>
+<p>和訳・単語の意味の機能は、利用者が DeepL API キーを登録した場合にのみ動作します。送信は HTTPS で暗号化されます。外部サービスでの取り扱いは、各サービスのプライバシーポリシーに従います(<a href="https://www.deepl.com/privacy">DeepL</a>、<a href="https://www.datamuse.com/api/">Datamuse</a>)。</p>
+
+<h2>3. 扱わない情報</h2>
+<p>本拡張機能は、動画・音声・字幕ファイルのダウンロードや保存、閲覧履歴の収集、対応サイト以外のページへのアクセス、ログイン情報・支払い情報へのアクセスを行いません。</p>
+
+<h2>4. 第三者への提供・販売</h2>
+<p>開発者は情報を収集しないため、第三者への提供や販売は行いません。上記 2 の送信は、利用者が使う機能のためだけに行われます。</p>
+
+<h2>5. データの削除</h2>
+<p>拡張機能を削除すると、拡張機能のストレージ(API キー・設定)は削除されます。間違えた単語の記録は、各サイトのサイトデータを削除すると消去されます。</p>
+
+<h2>6. 改定</h2>
+<p>本ポリシーを改定する場合は、このページで告知します。</p>
+
+<h2>7. お問い合わせ</h2>
+<p>開発者のウェブサイトからご連絡ください: <a href="https://hatoiro.github.io/">https://hatoiro.github.io/</a></p>
+
+<hr>
+
+<h1>Movie Dictation Privacy Policy</h1>
+<p class="muted">Last updated: December 4, 2026</p>
+
+<p>Movie Dictation ("the extension") is a Chrome extension for fill-in-the-blank dictation practice using English subtitles of online videos.</p>
+
+<h3>Data collected by the developer</h3>
+<p>None. The developer operates no servers and does not collect personal information, browsing history or usage data. No analytics or advertising are used.</p>
+
+<h3>Data handled by the extension</h3>
+<ul>
+  <li><b>Subtitle sentences</b> currently shown on supported sites (YouTube, Netflix, Prime Video) are sent to the user's own DeepL API account to show translations.</li>
+  <li><b>Individual words with their sentence as context</b> are sent to the user's own DeepL API account to show word meanings.</li>
+  <li><b>Individual English words</b> are sent to the Datamuse API to look up word frequency (to detect difficult words).</li>
+  <li><b>The DeepL API key and settings</b> are stored only in the extension's local storage and the key is used only to authenticate with DeepL.</li>
+  <li><b>Mistake records</b> (word, typed text, sentence, translation, page title, time) are stored only in the browser's local storage for review and CSV export.</li>
+</ul>
+<p>Translation features work only after the user registers their own DeepL API key. All requests use HTTPS.</p>
+
+<h3>Data not handled</h3>
+<p>The extension does not download or store video, audio or subtitle files, does not collect browsing history, and does not access login or payment information.</p>
+
+<h3>Sharing and sale</h3>
+<p>The developer does not collect, share or sell any data.</p>
+
+<h3>Deletion</h3>
+<p>Uninstalling the extension removes the API key and settings. Mistake records are removed when the site data of the supported sites is cleared.</p>
+
+<h3>Contact</h3>
+<p>Please contact the developer via <a href="https://hatoiro.github.io/">https://hatoiro.github.io/</a></p>
+</main>
+</body>
+</html>
