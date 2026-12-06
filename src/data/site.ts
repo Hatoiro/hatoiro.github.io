@@ -106,6 +106,7 @@ export const featuredWork: Work = {
 };
 export const works: Work[] = [
   { title: 'Lecture Tracker', kind: 'Web app', year: '2026', body: '講義の音声を聞きながら、先生がいま説明しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、音声は外に送らない。', url: 'https://hatoiro.github.io/lecture-tracker/', cta: '実際に使ってみる', images: 'lecture-tracker' },
+  { title: 'Lecture Tracker（翻訳用・β）', kind: 'Web app', year: '2026', body: '日本語の講義を受ける留学生のための拡張。書き起こしの下に英訳を、専門用語に英語を添え、授業後には対訳ノートを残せる。翻訳はこのパソコンの中で行う。', url: 'https://hatoiro.github.io/lecture-tracker/?for=intl', cta: '実際に使ってみる', images: 'lecture-tracker-intl' },
   { title: '三田春日神社 例大祭2026', kind: 'Video', year: '2026', body: '3年に1度の、三田春日神社の例大祭の映像。大雨の中、記録と映像美の追求を試みた。', youtube: 'https://youtu.be/F0lGEvlRDMo' },
   { title: 'HIRAC FUND ウェブサイト リニューアル', kind: 'Website', year: '2026.04 — 06', body: 'コーポレートサイトのリニューアルPJを主導。デザイン、バックオフィス、社内の要望をつなぎながら、複数の部署を横断して指揮をとった。', url: 'https://www.hirac.co.jp/', cta: 'サイトを見る', images: 'hirac-hp', color: '#14213D' },
   { title: 'HIRAC FUND メンバーインタビュー', kind: 'Writing', year: '2026.08 —', body: 'HIRAC FUND のメンバーにインタビューし、紹介記事を執筆している。', images: 'hirac-blog', color: '#2B2B29' },
