@@ -188,7 +188,7 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
               {iss.entries.map((e) => (
                 <li>
                   <span class="m">{e.m}</span>
-                  <div><span class="tag">{e.tag}</span><h3>{e.roll ? <a href={`/darkroom/${e.roll}/`}>{e.title} →</a> : e.href ? <a href={e.href}>{e.title} ↗</a> : e.title}</h3>{e.body && <p>{e.body}</p>}</div>
+                  <div><span class="tag">{e.tag}</span><h3>{e.roll ? <a href={`/darkroom/${e.roll}/`}>{e.title} →</a> : e.href ? <a href={e.href}>{e.title} {e.href.startsWith('/') ? '→' : '↗'}</a> : e.title}</h3>{e.body && <p>{e.body}</p>}</div>
                 </li>
               ))}
             </ol>
