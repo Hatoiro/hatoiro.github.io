@@ -1,5 +1,9 @@
 ---
-import { socials, profile } from '../data/site';
+import { content } from '../data/content';
+import { langOf, t, localize } from '../i18n';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const { socials, profile } = content(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer dark" id="contact">
@@ -9,7 +13,7 @@ const year = new Date().getFullYear();
       {socials.map((s) => (
         <li><a href={s.url} rel="me noopener"><span class="n">{s.name}</span><span class="h">{s.handle} ↗</span></a></li>
       ))}
-      <li><a href="/room/"><span class="n">My room</span><span class="h">晴翔の部屋 ↗</span></a></li>
+      <li><a href={localize(lang, '/room/')}><span class="n">My room</span><span class="h">{T.roomHandle}</span></a></li>
     </ul>
     <div class="end">
       <p class="big">{profile.nameJa}</p>

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Darkroom from '../components/Darkroom.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { content } from '../data/content';
+import { langOf, t, localize } from '../i18n';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const L = (h: string) => localize(lang, h);
+const { instagram } = content(lang);
+---
+<Base title="Darkroom" description={T.darkroomDesc}>
+  <SiteHeader />
+  <main class="dark page">
+    <div class="wrap">
+      <p class="kicker">▸ Darkroom — Photographs</p>
+      <h1 class="sec-title">Dark<span class="thin">room</span></h1>
+      <p class="lede">{T.darkroomLede}</p>
+      <Darkroom full />
+      {instagram.url && <p class="ig"><a class="btn solid" href={instagram.url}>Instagram @{instagram.handle}</a></p>}
+    </div>
+  </main>
+  <SiteFooter />
+  <Lightbox />
+</Base>
+<style>
+  .page { padding-block: clamp(64px, 9vw, 112px); min-height: 80vh; }
+  .lede { max-width: 560px; margin: 20px 0 40px; color: #CFCAC0; }
+  .ig { margin-top: 48px; }
+</style>

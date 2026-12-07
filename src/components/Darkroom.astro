@@ -2,12 +2,16 @@
 // Contact sheets. Tap a frame → full-screen viewer (Lightbox) at the photo's own shape.
 // Frames come from photos/ via scripts/build-photos.mjs → src/data/photos.json.
 import photos from '../data/photos.json';
-import { hub } from '../data/site';
+import { content } from '../data/content';
+import { langOf, t, localize } from '../i18n';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const { hub } = content(lang);
 type Frame = { thumb: string; full: string; title: string; date?: string; lens?: string; aperture?: string };
-type Roll = { id: string; label: string; note?: string; year?: string; period?: string; camera: string; frames: Frame[] };
+type Roll = { id: string; label: string; labelEn?: string; note?: string; noteEn?: string; year?: string; period?: string; camera: string; frames: Frame[] };
 interface Props { full?: boolean; only?: string }   // only = そのロールだけ（旅のページ用）
 const { full = false, only } = Astro.props;
-const rolls = (photos.rolls as Roll[]).filter((r) => r.frames.length);
+const rolls = (photos.rolls as Roll[]).filter((r) => r.frames.length).map((r) => (lang === 'en' ? { ...r, label: r.labelEn || r.label, note: r.noteEn || r.note } : r));
 // ハブでは新しいロール4本まで、各12コマまで。/darkroom/ では全部
 const shown = only ? rolls.filter((r) => r.id === only) : full ? rolls : rolls.slice(0, 4).map((r) => ({ ...r, frames: r.frames.slice(0, 12) }));
 const groups: { title: string; rolls: { r: Roll; i: number }[] }[] = [];
@@ -27,7 +31,7 @@ const tones = ['#5B574F', '#2E2D2A', '#8E887C', '#3F3D38', '#B4AE9F', '#4A4741']
     </div>
   ) : (
     <>
-      <div class="tabs" role="tablist" aria-label="ロール" hidden={!!only}>
+      <div class="tabs" role="tablist" aria-label={T.rollsLabel} hidden={!!only}>
         {groups.map((g) => (
           <div class="tab-group">
             {full && <span class="tg">{g.title}</span>}
@@ -40,7 +44,7 @@ const tones = ['#5B574F', '#2E2D2A', '#8E887C', '#3F3D38', '#B4AE9F', '#4A4741']
       <div class="table">
         {shown.map((r, ri) => (
           <div class="sheet" data-roll={r.id} hidden={ri !== 0}>
-            <p class="sheet-head"><span>{r.label}{r.period && ` · ${r.period}`}{r.note && ` · ${r.note}`}{r.camera && ` · ${r.camera}`}</span>{!only && <a class="open" href={`/darkroom/${r.id}/`}>この旅のページへ →</a>}</p>
+            <p class="sheet-head"><span>{r.label}{r.period && ` · ${r.period}`}{r.note && ` · ${r.note}`}{r.camera && ` · ${r.camera}`}</span>{!only && <a class="open" href={localize(lang, `/darkroom/${r.id}/`)}>{T.toJourney}</a>}</p>
             {Array.from({ length: Math.ceil(r.frames.length / 6) }, (_, si) => (
               <div class="strip">
                 <div class="sprk"></div>
@@ -48,7 +52,7 @@ const tones = ['#5B574F', '#2E2D2A', '#8E887C', '#3F3D38', '#B4AE9F', '#4A4741']
                   {r.frames.slice(si * 6, si * 6 + 6).map((f, fi) => {
                     const n = si * 6 + fi + 1;
                     return (
-                      <button type="button" class="frame" data-lb-src={f.full} data-lb-group={`roll-${r.id}`} data-lb-cap={caption(r, f, n)} aria-label={`${r.label} ${n} を拡大`}>
+                      <button type="button" class="frame" data-lb-src={f.full} data-lb-group={`roll-${r.id}`} data-lb-cap={caption(r, f, n)} aria-label={T.frameAria(r.label, n)}>
                         <img src={f.thumb} alt={f.title || `${r.label} ${n}`} loading="lazy" decoding="async" />
                         <span class="no">▸ {n}</span>
                         <span class="ring" aria-hidden="true"></span>
@@ -59,7 +63,7 @@ const tones = ['#5B574F', '#2E2D2A', '#8E887C', '#3F3D38', '#B4AE9F', '#4A4741']
                 <div class="sprk"></div>
               </div>
             ))}
-            <p class="hint">コマをタップすると、大きく表示されます。</p>
+            <p class="hint">{T.tapHint}</p>
           </div>
         ))}
       </div>

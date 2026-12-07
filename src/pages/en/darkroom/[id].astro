@@ -1,0 +1,6 @@
+---
+import View from '../../../views/Journey.astro';
+import { journeyPaths } from '../../../views/journeyPaths';
+export const getStaticPaths = journeyPaths;
+---
+<View {...Astro.props} />

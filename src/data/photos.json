@@ -4,6 +4,8 @@
       "id": "kanto",
       "label": "Kanto",
       "note": "",
+      "noteEn": "",
+      "labelEn": "",
       "year": "",
       "period": "",
       "camera": "DSC-WX500",
@@ -63,6 +65,14 @@
           "date": "2026.08",
           "lens": "",
           "aperture": "f/4"
+        },
+        {
+          "thumb": "/photos-built/kanto/FCC75C06-CF91-4100-A183-CE914D483ED1_1_105_c-480.webp",
+          "full": "/photos-built/kanto/FCC75C06-CF91-4100-A183-CE914D483ED1_1_105_c-2400.webp",
+          "title": "FCC75C06 CF91 4100 A183 CE914D483ED1 1 105 c",
+          "date": "2025.06",
+          "lens": "",
+          "aperture": ""
         },
         {
           "thumb": "/photos-built/kanto/IMG_0832 Large-480.webp",
@@ -126,6 +136,8 @@
       "id": "koukoujidai",
       "label": "High School",
       "note": "",
+      "noteEn": "",
+      "labelEn": "",
       "year": "",
       "period": "",
       "camera": "Canon EOS R",
@@ -160,6 +172,8 @@
       "id": "2026_heidelberg",
       "label": "Heidelberg",
       "note": "Sciences Po の後に",
+      "noteEn": "after Sciences Po",
+      "labelEn": "",
       "year": "2026",
       "period": "2026.03",
       "camera": "Canon EOS R",
@@ -210,6 +224,8 @@
       "id": "2026_kenya",
       "label": "Kenya",
       "note": "",
+      "noteEn": "",
+      "labelEn": "",
       "year": "2026",
       "period": "2026.09",
       "camera": "iPhone 17 Pro",
@@ -276,14 +292,104 @@
       "id": "2026_london",
       "label": "London",
       "note": "Sciences Po の合間に",
+      "noteEn": "a break from Sciences Po",
+      "labelEn": "",
       "year": "2026",
       "period": "2026.03",
       "camera": "Canon EOS R",
       "frames": [
         {
-          "thumb": "/photos-built/2026_london/IMG_2825 Large-480.webp",
-          "full": "/photos-built/2026_london/IMG_2825 Large-2400.webp",
+          "thumb": "/photos-built/2026_london/1-480.webp",
+          "full": "/photos-built/2026_london/1-2400.webp",
           "title": "",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/1769BAF6-6C91-42F3-8566-2E191431025C_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/1769BAF6-6C91-42F3-8566-2E191431025C_1_105_c-2400.webp",
+          "title": "BAF6 6C91 42F3 8566 2E191431025C 1 105 c",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/18FF93D5-C1A8-41C8-8A58-E4AF7C4B7D86_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/18FF93D5-C1A8-41C8-8A58-E4AF7C4B7D86_1_105_c-2400.webp",
+          "title": "FF93D5 C1A8 41C8 8A58 E4AF7C4B7D86 1 105 c",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/219A9A5F-2DDD-4259-B86F-B36559F74A1D_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/219A9A5F-2DDD-4259-B86F-B36559F74A1D_1_105_c-2400.webp",
+          "title": "A9A5F 2DDD 4259 B86F B36559F74A1D 1 105 c",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/2FBC7692-8DC9-4309-A0CD-8149B0831ACC_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/2FBC7692-8DC9-4309-A0CD-8149B0831ACC_1_105_c-2400.webp",
+          "title": "FBC7692 8DC9 4309 A0CD 8149B0831ACC 1 105 c",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/3D9CE5A6-1E5C-4176-8120-BF782D8272C7_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/3D9CE5A6-1E5C-4176-8120-BF782D8272C7_1_105_c-2400.webp",
+          "title": "D9CE5A6 1E5C 4176 8120 BF782D8272C7 1 105 c",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/53B19D89-A0CB-4955-BF5E-6C31D6132321_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/53B19D89-A0CB-4955-BF5E-6C31D6132321_1_105_c-2400.webp",
+          "title": "B19D89 A0CB 4955 BF5E 6C31D6132321 1 105 c",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/6A77D6BB-532E-40D8-96DD-C2A53A42EE3A_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/6A77D6BB-532E-40D8-96DD-C2A53A42EE3A_1_105_c-2400.webp",
+          "title": "A77D6BB 532E 40D8 96DD C2A53A42EE3A 1 105 c",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/748D49FC-DBCA-49A0-8EB1-974BCCC3BC6E_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/748D49FC-DBCA-49A0-8EB1-974BCCC3BC6E_1_105_c-2400.webp",
+          "title": "D49FC DBCA 49A0 8EB1 974BCCC3BC6E 1 105 c",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/9F0D4208-FA08-493A-A0D6-EFBB1CD50354_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/9F0D4208-FA08-493A-A0D6-EFBB1CD50354_1_105_c-2400.webp",
+          "title": "F0D4208 FA08 493A A0D6 EFBB1CD50354 1 105 c",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/C4637D48-B2E6-4558-9B71-E5E7923EE1D0_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/C4637D48-B2E6-4558-9B71-E5E7923EE1D0_1_105_c-2400.webp",
+          "title": "C4637D48 B2E6 4558 9B71 E5E7923EE1D0 1 105 c",
+          "date": "2026.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2026_london/F5A29CAC-D09E-4027-AC7A-C85855B8AC83_1_105_c-480.webp",
+          "full": "/photos-built/2026_london/F5A29CAC-D09E-4027-AC7A-C85855B8AC83_1_105_c-2400.webp",
+          "title": "F5A29CAC D09E 4027 AC7A C85855B8AC83 1 105 c",
           "date": "2026.03",
           "lens": "",
           "aperture": ""
@@ -358,6 +464,8 @@
       "id": "2026_paris",
       "label": "Paris",
       "note": "",
+      "noteEn": "",
+      "labelEn": "",
       "year": "2026",
       "period": "2026",
       "camera": "Canon EOS R",
@@ -440,14 +548,56 @@
       "id": "2025_italy",
       "label": "Italy",
       "note": "",
+      "noteEn": "",
+      "labelEn": "",
       "year": "2025",
       "period": "2025",
       "camera": "Canon EOS R",
       "frames": [
         {
-          "thumb": "/photos-built/2025_italy/IMG_1053 Large-480.webp",
-          "full": "/photos-built/2025_italy/IMG_1053 Large-2400.webp",
+          "thumb": "/photos-built/2025_italy/1-480.webp",
+          "full": "/photos-built/2025_italy/1-2400.webp",
           "title": "",
+          "date": "2025.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2025_italy/1AE2CED8-8762-4B8B-88AF-8A165F75CC3D_1_201_a-480.webp",
+          "full": "/photos-built/2025_italy/1AE2CED8-8762-4B8B-88AF-8A165F75CC3D_1_201_a-2400.webp",
+          "title": "AE2CED8 8762 4B8B 88AF 8A165F75CC3D 1 201 a",
+          "date": "2025.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2025_italy/2-480.webp",
+          "full": "/photos-built/2025_italy/2-2400.webp",
+          "title": "",
+          "date": "2025.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2025_italy/26C803B7-DAB9-4380-BF48-0142391B7BAE_1_105_c-480.webp",
+          "full": "/photos-built/2025_italy/26C803B7-DAB9-4380-BF48-0142391B7BAE_1_105_c-2400.webp",
+          "title": "C803B7 DAB9 4380 BF48 0142391B7BAE 1 105 c",
+          "date": "2025.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2025_italy/945789C0-ACBF-4B85-89F7-51AAD4585744_1_105_c-480.webp",
+          "full": "/photos-built/2025_italy/945789C0-ACBF-4B85-89F7-51AAD4585744_1_105_c-2400.webp",
+          "title": "C0 ACBF 4B85 89F7 51AAD4585744 1 105 c",
+          "date": "2025.03",
+          "lens": "",
+          "aperture": ""
+        },
+        {
+          "thumb": "/photos-built/2025_italy/F3BA8682-79D6-4976-B478-17C59B3384E2_1_105_c-480.webp",
+          "full": "/photos-built/2025_italy/F3BA8682-79D6-4976-B478-17C59B3384E2_1_105_c-2400.webp",
+          "title": "F3BA8682 79D6 4976 B478 17C59B3384E2 1 105 c",
           "date": "2025.03",
           "lens": "",
           "aperture": ""
@@ -501,14 +651,6 @@
           "aperture": ""
         },
         {
-          "thumb": "/photos-built/2025_italy/_61A6393 Large-480.webp",
-          "full": "/photos-built/2025_italy/_61A6393 Large-2400.webp",
-          "title": "",
-          "date": "2025.03",
-          "lens": "",
-          "aperture": ""
-        },
-        {
           "thumb": "/photos-built/2025_italy/_61A6413 Large-480.webp",
           "full": "/photos-built/2025_italy/_61A6413 Large-2400.webp",
           "title": "",
@@ -538,6 +680,8 @@
       "id": "2025_kushiro",
       "label": "Kushiro",
       "note": "",
+      "noteEn": "",
+      "labelEn": "",
       "year": "2025",
       "period": "2025",
       "camera": "DSC-WX500",
@@ -564,6 +708,8 @@
       "id": "2025_kyoto",
       "label": "Kyoto",
       "note": "",
+      "noteEn": "",
+      "labelEn": "",
       "year": "2025",
       "period": "2025",
       "camera": "DSC-WX500",
@@ -590,6 +736,8 @@
       "id": "2025_taipei",
       "label": "Taipei",
       "note": "",
+      "noteEn": "",
+      "labelEn": "",
       "year": "2025",
       "period": "2025",
       "camera": "Canon EOS R",

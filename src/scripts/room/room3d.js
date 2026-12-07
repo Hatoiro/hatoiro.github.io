@@ -24,7 +24,7 @@ export function createRoom3D(stage, opts) {
   renderer.shadowMap.needsUpdate = true;   // … on the first frame, then reused
   renderer.domElement.className = 'gl';
   renderer.domElement.tabIndex = 0;
-  renderer.domElement.setAttribute('aria-label', '晴翔の部屋（3D）。ドラッグで回転、ホイールかピンチで拡大、矢印キーでも回せます。');
+  renderer.domElement.setAttribute('aria-label', (opts && opts.aria) || "Haruto's room in 3D");
   stage.appendChild(renderer.domElement);
 
   const scene = new Scene();

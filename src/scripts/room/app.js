@@ -2,7 +2,7 @@
 // Panel text comes from src/pages/room/index.astro (#room-data), built from src/data/site.ts.
 {
 const D = JSON.parse(document.getElementById('room-data').textContent);
-const ORDER = D.order, NAMES = D.names, POS2D = D.pos2d, P = D.panels;
+const ORDER = D.order, NAMES = D.names, POS2D = D.pos2d, P = D.panels, UI = D.ui;
 
 const $ = (s) => document.querySelector(s);
 const stage = $('#stage'), panel = $('#panel'), loading = $('#loading');
@@ -68,36 +68,36 @@ function teardown() { if (api) { api.dispose(); api = null; } view.replaceChildr
 function start2d(note) {
   teardown(); mode = '2d'; loading.hidden = true;
   const fig = document.createElement('div'); fig.className = 'fig2d';
-  const img = document.createElement('img'); img.src = '/room/room-2d.svg'; img.alt = '晴翔の部屋のイラスト。奥の角にギター、奥の壁に時計と机、右奥にターンテーブルとカメラ、左の壁にピアノと世界地図、右にベッドと窓、手前に本棚と入口。';
+  const img = document.createElement('img'); img.src = '/room/room-2d.svg'; img.alt = UI.alt2d;
   const wrap = document.createElement('div'); wrap.className = 'room2d';
   const layer = document.createElement('div'); layer.className = 'spots2d';
   wrap.append(img, layer); fig.append(wrap); view.append(fig); buildSpots(layer, true);
-  modeBtn.textContent = '3Dで見る'; modeBtn.hidden = !glOK;
-  $('#hint').textContent = note || '光っている物をタップ';
+  modeBtn.textContent = UI.view3d; modeBtn.hidden = !glOK;
+  $('#hint').textContent = note || UI.hint2d;
   renderPanel();
 }
 function start3d() {
   teardown(); mode = '3d'; loading.hidden = false;
   const layer = document.createElement('div'); layer.className = 'spots3d';
   view.append(layer); buildSpots(layer, false);
-  modeBtn.textContent = '2Dで見る'; modeBtn.hidden = false;
-  $('#hint').textContent = 'ドラッグで回す · ホイール / ピンチで寄る · 物をタップ';
+  modeBtn.textContent = UI.view2d; modeBtn.hidden = false;
+  $('#hint').textContent = UI.hint3d;
   import('./room3d.js').then(({ createRoom3D }) => {
     if (mode !== '3d') return;
-    api = createRoom3D(view, { spotEls, onSelect: select, reducedMotion: reduce, onReady: () => { loading.hidden = true; } });
+    api = createRoom3D(view, { spotEls, onSelect: select, reducedMotion: reduce, aria: UI.aria3d, onReady: () => { loading.hidden = true; } });
     view.prepend(view.querySelector('canvas'));
     api.setTod(tod);
     if (current !== 'welcome') { api.focus(current); api.setSpinning(current === 'turntable'); }
     renderPanel();
-  }).catch(() => start2d('3Dを読み込めなかったので、2Dで表示しています'));
+  }).catch(() => start2d(UI.fail3d));
 }
 modeBtn.addEventListener('click', () => { const next = mode === '3d' ? '2d' : '3d'; store.set('room-mode', next); next === '3d' ? start3d() : start2d(); });
 
 setTod(tod);
 renderPanel();
 const saved = store.get('room-mode');
-if (!glOK) start2d('この端末では3Dが使えないため、2Dで表示しています');
-else if (saved === '2d' || (!saved && (reduce || lowMem))) start2d(reduce ? '動きを減らす設定のため、2Dで表示しています' : null);
+if (!glOK) start2d(UI.no3d);
+else if (saved === '2d' || (!saved && (reduce || lowMem))) start2d(reduce ? UI.reduced : null);
 else start3d();
 setInterval(() => { if (current === 'clock') renderPanel(); }, 30000);
 }

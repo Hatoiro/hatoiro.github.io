@@ -1,0 +1,123 @@
+---
+// 旅（ロール）ごとのページ：写真と、その旅の学びを一緒に。
+// photos/ のフォルダごとに自動で作られる。説明と学びは src/data/site.ts の journeys。
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Darkroom from '../components/Darkroom.astro';
+import Lightbox from '../components/Lightbox.astro';
+import photos from '../data/photos.json';
+import { content } from '../data/content';
+import { langOf, t, localize } from '../i18n';
+import ReadingList from '../components/ReadingList.astro';
+import { articlesByUrl } from '../data/reading';
+
+type Frame = { thumb: string; full: string; title: string };
+type Roll = { id: string; label: string; note?: string; year?: string; period?: string; camera: string; frames: Frame[] };
+
+const lang = langOf(Astro.url);
+const T = t(lang);
+const L = (h: string) => localize(lang, h);
+const { journeys } = content(lang);
+const props = Astro.props as { roll: Roll; prev: Roll | null; next: Roll | null };
+const en = <R extends Roll | null>(r: R): R => (r && lang === 'en' ? { ...r, label: (r as Roll & { labelEn?: string }).labelEn || r.label, note: (r as Roll & { noteEn?: string }).noteEn || r.note } : r);
+const roll = en(props.roll), prev = en(props.prev), next = en(props.next);
+const j = journeys[roll.id] ?? {};
+const title = j.title ?? roll.label;
+const meta = [j.place, j.period ?? roll.period, roll.camera].filter(Boolean);
+const hero = roll.frames[0];
+const groups = j.learnings ?? [];
+const hasLearn = groups.some((g) => g.items.length);
+const reads = articlesByUrl(j.reads);
+let k = 0; // learning number
+---
+<Base title={`${title} — Darkroom`} description={j.context ?? T.journeyDesc(title)}>
+  <SiteHeader />
+  <main class="dark page">
+    <div class="wrap">
+      <p class="kicker"><a href={L('/darkroom/')}>Darkroom</a> · {roll.year || 'Everyday'}</p>
+      <h1 class="title">{title}</h1>
+      {meta.length > 0 && <p class="meta">{meta.join(' · ')}</p>}
+    </div>
+
+    <button type="button" class="hero" data-lb-src={hero.full} data-lb-cap={`${title} · #1`} aria-label={T.heroAria(title)}>
+      <img src={hero.full} alt={hero.title || title} />
+    </button>
+
+    {(j.context || hasLearn) && (
+      <section class="wrap story">
+        {j.context && <p class="context">{j.context}</p>}
+        {hasLearn && (
+          <div class="learn">
+            <h2>What I took away {T.tookAwaySub && <span>{T.tookAwaySub}</span>}</h2>
+            {groups.map((g) => (
+              <div class="group">
+                {g.t && <h3>{g.t}</h3>}
+                <ol>{g.items.map((l) => <li><span class="n">{String(++k).padStart(2, '0')}</span><span>{l}</span></li>)}</ol>
+              </div>
+            ))}
+            {reads.length > 0 && <a class="deeper" href="#read">{T.deeper}</a>}
+          </div>
+        )}
+      </section>
+    )}
+
+    {reads.length > 0 && (
+      <section class="wrap read" id="read">
+        <p class="kicker">{T.readMoreKicker}</p>
+        <h2 class="read-title" set:html={T.readTitle} />
+        {T.inJapanese && <p class="ja-note">{T.inJapanese}</p>}
+        <ReadingList items={reads} dark />
+        <p class="read-btns">
+          <a class="btn solid" href={reads[0].url}>{T.readOnNote}</a>
+          <a class="btn" href={L('/reading-room/')}>{T.toReadingRoom}</a>
+        </p>
+      </section>
+    )}
+
+    <section class="wrap sheet">
+      <p class="kicker">Contact sheet — {roll.frames.length} frames</p>
+      <Darkroom only={roll.id} />
+    </section>
+
+    <nav class="wrap pager" aria-label={T.otherTrips}>
+      {prev ? <a href={L(`/darkroom/${prev.id}/`)}><span>{T.prevRoll}</span><strong>{journeys[prev.id]?.title ?? prev.label}</strong></a> : <span></span>}
+      {next ? <a class="r" href={L(`/darkroom/${next.id}/`)}><span>{T.nextRoll}</span><strong>{journeys[next.id]?.title ?? next.label}</strong></a> : <span></span>}
+    </nav>
+  </main>
+  <SiteFooter />
+  <Lightbox />
+</Base>
+
+<style>
+  .page { padding-block: clamp(56px, 8vw, 96px) 64px; }
+  .kicker a { color: inherit; text-decoration: none; }
+  .ja-note { margin: -16px 0 24px; font: 400 12px var(--f-mono); color: var(--muted-on-dark); }
+  .title { margin: 14px 0 0; font: 400 clamp(72px, 14vw, 200px)/0.86 var(--f-display); text-transform: uppercase; }
+  .meta { margin: 18px 0 0; font: 400 13px var(--f-mono); color: var(--muted-on-dark); letter-spacing: 0.04em; }
+  .hero { display: block; width: 100%; margin: 48px 0 0; padding: 0; border: 0; background: #000; cursor: zoom-in; }
+  .hero img { width: 100%; max-height: 82vh; object-fit: cover; }
+  .story { display: flex; flex-wrap: wrap; gap: 40px 64px; padding-block: 72px 24px; }
+  .context { flex: 1 1 300px; margin: 0; font: 400 clamp(24px, 3vw, 34px)/1.4 var(--f-serif); color: #EDE9DF; }
+  .learn { flex: 999 1 520px; }
+  .learn h2 { margin: 0 0 16px; font: 400 12px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red-on-dark); }
+  .learn h2 span { color: var(--muted-on-dark); }
+  .group + .group { margin-top: 36px; }
+  .group h3 { margin: 0 0 10px; font: 400 clamp(22px, 2.4vw, 28px)/1.3 var(--f-serif); color: #EDE9DF; }
+  .learn ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-on-dark); }
+  .deeper { display: inline-block; margin-top: 28px; padding: 12px 20px; border: 1px solid var(--red-on-dark); color: var(--red-on-dark); font-weight: var(--w-bold); text-decoration: none; }
+  .deeper:hover { background: var(--red-on-dark); color: #111010; }
+  .read { padding-block: 56px 8px; scroll-margin-top: 80px; }
+  .read-title { margin: 10px 0 28px; font: 400 clamp(30px, 4vw, 48px)/1.2 var(--f-serif); color: #EDE9DF; }
+  .read-title em { color: var(--red-on-dark); }
+  .read-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; }
+  .learn li { display: flex; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line-on-dark); font-size: 17px; line-height: 1.8; }
+  .learn .n { flex: 0 0 36px; font: 400 22px var(--f-display); color: var(--red-on-dark); line-height: 1.4; }
+  .sheet { padding-block: 64px 24px; }
+  .sheet .kicker { margin-bottom: 20px; }
+  .pager { display: flex; justify-content: space-between; gap: 16px; padding-block: 48px 24px; border-top: 1px solid var(--line-on-dark); margin-top: 48px; }
+  .pager a { display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
+  .pager a.r { text-align: right; }
+  .pager span { font: 400 12px var(--f-mono); color: var(--muted-on-dark); }
+  .pager strong { font: 400 32px var(--f-serif); }
+</style>

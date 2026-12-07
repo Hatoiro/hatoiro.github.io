@@ -86,7 +86,7 @@ async function main() {
     const m = dir.match(/^(\d{4})(?:-(\d{1,2}))?[-_ ](.+)$/);
     const year = m ? m[1] : '', month = m && m[2] ? m[2].padStart(2, '0') : '';
     const slug = m ? m[3] : dir.replace(/^\d+[-_ ]*/, '');
-    const roll = { id: dir.replace(/[^\w-]/g, '-'), label: conf.label || labelFrom(slug), note: conf.note || '', year, period: conf.period || (year ? (month ? `${year}.${month}` : year) : ''),
+    const roll = { id: dir.replace(/[^\w-]/g, '-'), label: conf.label || labelFrom(slug), note: conf.note || '', noteEn: conf.noteEn || conf.note_en || '', labelEn: conf.labelEn || '', year, period: conf.period || (year ? (month ? `${year}.${month}` : year) : ''),
       sort: year ? `${year}-${month || '00'}` : '9999', camera: conf.camera || '', frames: [] };
     for (const f of files) {
       const path = join(SRC, dir, f);

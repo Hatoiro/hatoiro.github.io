@@ -7,8 +7,8 @@ import SiteHeader from '../components/SiteHeader.astro';
   <main class="wrap page">
     <p class="kicker">404</p>
     <h1 class="sec-title">Not <span class="thin">developed</span> yet.</h1>
-    <p class="sub">このコマは、まだ現像されていない。</p>
-    <p><a class="btn solid" href="/">表紙に戻る</a></p>
+    <p class="sub">このコマは、まだ現像されていない。<br /><span lang="en">This frame hasn’t been developed yet.</span></p>
+    <p class="btns"><a class="btn solid" href="/">表紙に戻る</a><a class="btn" href="/en/" lang="en">Back to the cover (English)</a></p>
   </main>
 </Base>
-<style>.page { padding-block: 120px; min-height: 70vh; } p { margin-top: 32px; } .sub { font-size: 18px; }</style>
+<style>.page { padding-block: 120px; min-height: 70vh; } p { margin-top: 32px; } .btns { display: flex; flex-wrap: wrap; gap: 10px; } .sub { font-size: 18px; }</style>

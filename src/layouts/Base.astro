@@ -1,11 +1,21 @@
 ---
 import '../styles/global.css';
-import { draft, profile, shareDescription, socials } from '../data/site';
+import { draft, profile } from '../data/site';
+import { content } from '../data/content';
+import { langOf, t, pathIn } from '../i18n';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const { shareDescription, socials } = content(lang);
 
 interface Props { title?: string; description?: string; bodyClass?: string; }
 const { title, description = shareDescription, bodyClass = '' } = Astro.props;
 // トップのタイトルには読み方も入れる（ひらがなで検索されたときのため）
-const fullTitle = title ? `${title} — ${profile.nameJa}` : `${profile.nameJa}（${profile.nameKana.replace(/\s/g, '')}）${profile.nameEn}`;
+const fullTitle = lang === 'en'
+  ? (title ? `${title} — ${profile.nameEn}` : `${profile.nameEn} (${profile.nameJa}) — Portfolio`)
+  : (title ? `${title} — ${profile.nameJa}` : `${profile.nameJa}（${profile.nameKana.replace(/\s/g, '')}）${profile.nameEn}`);
+// 同じページの日本語版・英語版（検索エンジン向け）
+const jaUrl = new URL(pathIn('ja', Astro.url.pathname), Astro.site);
+const enUrl = new URL(pathIn('en', Astro.url.pathname), Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Google の検索結果に出る「サイト名」（ないと github.io の GitHub と表示される）。トップページにだけ置く
 const siteLd = Astro.url.pathname === '/' ? JSON.stringify({
@@ -17,7 +27,7 @@ const siteLd = Astro.url.pathname === '/' ? JSON.stringify({
 }) : '';
 ---
 <!DOCTYPE html>
-<html lang="ja">
+<html lang={T.htmlLang}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,12 +35,16 @@ const siteLd = Astro.url.pathname === '/' ? JSON.stringify({
   <meta name="description" content={description} />
   {draft && <meta name="robots" content="noindex" />}
   <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="ja" href={jaUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="x-default" href={jaUrl} />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta name="google-site-verification" content="lR71M2NqRQI-31ziELAO20WZpY-OTmnNRwTNjix2sqs" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content={profile.nameJa} />
+  <meta property="og:site_name" content={lang === 'en' ? profile.nameEn : profile.nameJa} />
+  <meta property="og:locale" content={T.ogLocale} />
   {siteLd && <script type="application/ld+json" set:html={siteLd} />}
   <meta property="og:url" content={canonical} />
   <meta name="theme-color" content="#111010" />

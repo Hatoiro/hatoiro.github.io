@@ -1,8 +1,12 @@
 ---
 // レポート深掘りシリーズの記事リスト（トップと /reading-room/ で共用）
-import { fmtDate, type Article } from '../data/reading';
+import { fmtDate, inLang, type Article } from '../data/reading';
+import { langOf, t } from '../i18n';
+const lang = langOf(Astro.url);
+const T = t(lang);
 interface Props { items: Article[]; dark?: boolean }
-const { items, dark = false } = Astro.props;
+const { items: raw, dark = false } = Astro.props;
+const items = raw.map((a) => inLang(a, lang));
 ---
 <ol class:list={["reads", { dark }]}>
   {items.map((a) => (
@@ -10,7 +14,7 @@ const { items, dark = false } = Astro.props;
       <a href={a.url}>
         <span class="no">{a.no ? `#${a.no}` : '—'}</span>
         <span class="body">
-          <span class="meta">{a.extra && <span class="tag">番外編</span>}{[a.extra ? '' : a.source, fmtDate(a.published)].filter(Boolean).join(' · ')}</span>
+          <span class="meta">{a.extra && <span class="tag">{T.extraTag}</span>}{[a.extra ? '' : a.source, fmtDate(a.published)].filter(Boolean).join(' · ')}</span>
           <span class="topic">{a.topic ?? a.title}</span>
         </span>
         {a.thumbnail && <span class="thumb"><img src={a.thumbnail} alt="" loading="lazy" /></span>}

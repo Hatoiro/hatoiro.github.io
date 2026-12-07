@@ -1,8 +1,10 @@
 ---
 // 全画面ビューア。data-lb-src を持つ要素をクリックすると開く。
 // 同じ data-lb-group の要素どうしで、前へ / 次へ（矢印キー・スワイプも可）。
+import { langOf, t } from '../i18n';
+const T = t(langOf(Astro.url));
 ---
-<dialog class="lb" data-lb aria-label="拡大表示">
+<dialog class="lb" data-lb aria-label={T.lbLabel}>
   <div data-nosnippet style="display:contents">
   <div class="lb-stage" data-lb-stage>
     <img data-lb-img alt="" />
@@ -10,9 +12,9 @@
   <div class="lb-bar">
     <p class="lb-cap"><span data-lb-count></span><span data-lb-cap></span></p>
     <div class="lb-btns">
-      <button type="button" data-lb-prev aria-label="前へ">←</button>
-      <button type="button" data-lb-next aria-label="次へ">→</button>
-      <button type="button" data-lb-close aria-label="閉じる">閉じる</button>
+      <button type="button" data-lb-prev aria-label={T.prev}>←</button>
+      <button type="button" data-lb-next aria-label={T.next}>→</button>
+      <button type="button" data-lb-close aria-label={T.close}>{T.close}</button>
     </div>
   </div>
   </div>

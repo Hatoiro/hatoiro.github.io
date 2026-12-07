@@ -1,5 +1,10 @@
 ---
-// サイトは「部屋」の集まり。ナビもそれぞれの部屋へのドア
+// サイトは「部屋」の集まり。ナビもそれぞれの部屋へのドア。右端の地球のアイコンで日本語⇄英語
+import { langOf, t, localize, pathIn } from '../i18n';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const other = lang === 'en' ? 'ja' : 'en';
+const switchHref = pathIn(other, Astro.url.pathname) + (Astro.url.hash ?? '');
 const nav = [
   { href: '/#studyroom', label: 'Studyroom' },
   { href: '/darkroom/', label: 'Darkroom' },
@@ -12,11 +17,15 @@ const nav = [
 ---
 <header class="site-header">
   <div class="wrap bar" data-nosnippet>
-    <a href="/" class="mark"><span class="ja">石黒晴翔</span><span class="en">Haruto Ishiguro</span></a>
-    <nav aria-label="メイン">
-      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-      <a href="/room/" class="room">My room ↗</a>
+    <a href={localize(lang, '/')} class="mark"><span class="ja">石黒晴翔</span><span class="en">Haruto Ishiguro</span></a>
+    <nav aria-label={T.navLabel}>
+      {nav.map((n) => <a href={localize(lang, n.href)}>{n.label}</a>)}
+      <a href={localize(lang, '/room/')} class="room">My room ↗</a>
     </nav>
+    <a href={switchHref} class="lang" hreflang={other} lang={other} aria-label={T.switchAria} title={T.switchTo} data-lang-switch>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8C9.4 5.4 8.1 8.4 8.1 12s1.3 6.6 3.9 9.2"/></svg>
+        <span>{T.switchShort}</span>
+      </a>
   </div>
 </header>
 
@@ -29,8 +38,18 @@ const nav = [
   .mark { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
   .mark .ja { font-size: 19px; font-weight: var(--w-black); letter-spacing: 0.16em; }
   .mark .en { font: italic 400 18px var(--f-serif); }
-  nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font: 400 12px var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 22px; font: 400 12px var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; }
   nav a { text-decoration: none; padding-block: 6px; }
   nav .room { color: var(--red); }
-  @media (max-width: 600px) { .mark .en { display: none; } nav { gap: 4px 16px; font-size: 11px; } }
+  .lang { display: inline-flex; font: 400 12px var(--f-mono); letter-spacing: 0.08em; text-decoration: none; align-items: center; gap: 6px; padding: 5px 10px; margin-block: -1px; border: 1px solid currentColor; border-radius: 999px; line-height: 1; }
+  .lang:hover { background: var(--ink); color: var(--ivory); }
+  .site-header.on-cover .lang:hover { background: #F3EFE6; color: #111010; }
+  @media (max-width: 600px) { .mark .en { display: none; } nav { order: 3; width: 100%; margin-left: 0; gap: 4px 16px; font-size: 11px; } .lang { order: 2; } }
 </style>
+
+<script>
+  // 切り替えたとき、今いる場所（#lab など）を保つ
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((a) => {
+    a.addEventListener('click', () => { if (location.hash) a.hash = location.hash; });
+  });
+</script>
