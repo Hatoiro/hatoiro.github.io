@@ -700,29 +700,29 @@
     ],
     "movie-dictation": [
       {
-        "title": "promo",
-        "thumb": "/photos-built/works/movie-dictation/01-promo-800.webp",
-        "full": "/photos-built/works/movie-dictation/01-promo-2400.webp"
-      },
-      {
         "title": "dictation",
-        "thumb": "/photos-built/works/movie-dictation/02-dictation-800.webp",
-        "full": "/photos-built/works/movie-dictation/02-dictation-2400.webp"
+        "thumb": "/photos-built/works/movie-dictation/01-dictation-800.webp",
+        "full": "/photos-built/works/movie-dictation/01-dictation-2400.webp"
       },
       {
         "title": "translation",
-        "thumb": "/photos-built/works/movie-dictation/03-translation-800.webp",
-        "full": "/photos-built/works/movie-dictation/03-translation-2400.webp"
+        "thumb": "/photos-built/works/movie-dictation/02-translation-800.webp",
+        "full": "/photos-built/works/movie-dictation/02-translation-2400.webp"
       },
       {
         "title": "word click",
-        "thumb": "/photos-built/works/movie-dictation/04-word-click-800.webp",
-        "full": "/photos-built/works/movie-dictation/04-word-click-2400.webp"
+        "thumb": "/photos-built/works/movie-dictation/03-word-click-800.webp",
+        "full": "/photos-built/works/movie-dictation/03-word-click-2400.webp"
       },
       {
         "title": "settings",
-        "thumb": "/photos-built/works/movie-dictation/05-settings-800.webp",
-        "full": "/photos-built/works/movie-dictation/05-settings-2400.webp"
+        "thumb": "/photos-built/works/movie-dictation/04-settings-800.webp",
+        "full": "/photos-built/works/movie-dictation/04-settings-2400.webp"
+      },
+      {
+        "title": "promo",
+        "thumb": "/photos-built/works/movie-dictation/05-promo-800.webp",
+        "full": "/photos-built/works/movie-dictation/05-promo-2400.webp"
       }
     ],
     "quiet-flight": [
