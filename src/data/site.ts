@@ -88,8 +88,7 @@ export const issues: Issue[] = [
       { m: '11', tag: 'Work', title: 'QUIET FLIGHT 公開', body: '世界の空港を巡る、集中のためのフライトアプリ。' },
       { m: '11', tag: 'Lab', title: '三田春日神社 3D', body: '境内を歩いて参拝できるサイト。制作中。' },
       { m: '11–', tag: 'Writing', title: 'note「レポート深掘りシリーズ」再開', href: '/reading-room/', body: '1年4か月ぶりに再開。#4 ドラギ・レポート（EU）、#5 Safaricom の決算（ケニアの電子決済）、#6 番外編「文化」と「権利」の物差し、#7 バフェットの株主への手紙。' },
-      { m: '12', tag: 'Work', title: 'Lecture Tracker 公開', href: 'https://hatoiro.github.io/lecture-tracker/', body: '講義の音声を聞いて、先生がいま話しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、誰でもそのまま使える。' },
-      { m: '12', tag: 'Work', title: 'Lecture Tracker 留学生向け（β）', href: 'https://hatoiro.github.io/lecture-tracker/?for=intl', body: '日本語の講義を受ける留学生に、英訳と対訳の用語集を添える拡張を試験公開。' },
+      { m: '12', tag: 'Work', title: 'Lecture Tracker 公開（翻訳版β）', href: 'https://hatoiro.github.io/lecture-tracker/', body: '講義の音声を聞いて、先生がいま話しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、誰でもそのまま使える。留学生向けに、英訳と対訳の用語集を添える翻訳版（β）も試験公開。' },
     ],
   },
 ];
