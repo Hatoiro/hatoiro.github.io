@@ -79,7 +79,7 @@ export const issues: Issue[] = [
       { k: 'Podcast', v: 'noisystudyroom — unhurried talks with friends on work, life, and the space between' },
       { k: 'Photographs', v: 'Tokyo, Paris, Kenya — seen through old glass' },
       { k: 'Journeys', v: 'From EU policy at Sciences Po to mobile money in Kenya' },
-      { k: 'Works', v: 'QUIET FLIGHT & Lecture Tracker — tools I wished existed, so I built them' },
+      { k: 'Works', v: 'QUIET FLIGHT, Lecture Tracker & Movie Dictation — tools I wished existed, so I built them' },
     ],
     entries: [
       { m: '02–03', tag: 'Journey', title: 'Sciences Po, Paris', roll: '2026_paris', body: 'Spring school で EU affairs を。EU経済と物流を学ぶ。' },
@@ -88,6 +88,7 @@ export const issues: Issue[] = [
       { m: '11', tag: 'Work', title: 'QUIET FLIGHT 公開', href: 'https://hatoiro.github.io/quiet-flight/', body: '世界の空港を巡る、集中のためのフライトアプリ。' },
       { m: '11–', tag: 'Writing', title: 'note「レポート深掘りシリーズ」再開', href: '/reading-room/', body: '1年4か月ぶりに再開。#4 ドラギ・レポート（EU）、#5 Safaricom の決算（ケニアの電子決済）、#6 番外編「文化」と「権利」の物差し、#7 バフェットの株主への手紙。' },
       { m: '12', tag: 'Work', title: 'Lecture Tracker 公開（翻訳版β）', href: 'https://hatoiro.github.io/lecture-tracker/', body: '講義の音声を聞いて、先生がいま話しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、誰でもそのまま使える。留学生向けに、英訳と対訳の用語集を添える翻訳版（β）も試験公開。' },
+      { m: '12', tag: 'Work', title: 'Movie Dictation 公開', href: 'https://chromewebstore.google.com/detail/dhkoeeomdpfeflphckminkpianknockl', body: '動画の英語字幕で穴埋めディクテーションができる Chrome 拡張を、Chrome ウェブストアで公開。' },
     ],
   },
 ];
@@ -109,6 +110,7 @@ export const featuredWork: Work = {
 export const works: Work[] = [
   { title: 'Lecture Tracker', kind: 'Web app', year: '2026', body: '講義の音声を聞きながら、先生がいま説明しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、音声は外に送らない。', url: 'https://hatoiro.github.io/lecture-tracker/', cta: '実際に使ってみる', images: 'lecture-tracker' },
   { title: 'Lecture Tracker（翻訳用・β）', kind: 'Web app', year: '2026', body: '日本語の講義を受ける留学生のための拡張。書き起こしの下に英訳を、専門用語に英語を添え、授業後には対訳ノートを残せる。翻訳はこのパソコンの中で行う。', url: 'https://hatoiro.github.io/lecture-tracker/?for=intl', cta: '実際に使ってみる', images: 'lecture-tracker-intl' },
+  { title: 'Movie Dictation', kind: 'Chrome extension', year: '2026', body: 'YouTube・Netflix・Prime Video の英語字幕で、穴埋めディクテーション。1行ごとに止まって聞き取りを入力し、和訳や難しい単語の意味も確かめられる。', url: 'https://chromewebstore.google.com/detail/dhkoeeomdpfeflphckminkpianknockl', cta: 'Chrome に追加する', images: 'movie-dictation', color: '#1C2433' },
   { title: '三田春日神社 例大祭2026', kind: 'Video', year: '2026', body: '3年に1度の、三田春日神社の例大祭の映像。大雨の中、記録と映像美の追求を試みた。', youtube: 'https://youtu.be/F0lGEvlRDMo' },
   { title: 'HIRAC FUND ウェブサイト リニューアル', kind: 'Website', year: '2026.04 — 06', body: 'コーポレートサイトのリニューアルPJを主導。デザイン、バックオフィス、社内の要望をつなぎながら、複数の部署を横断して指揮をとった。', url: 'https://www.hirac.co.jp/', cta: 'サイトを見る', images: 'hirac-hp', color: '#14213D' },
   { title: 'HIRAC FUND メンバーインタビュー', kind: 'Writing', year: '2026.08 —', body: 'HIRAC FUND のメンバーにインタビューし、紹介記事を執筆している。', images: 'hirac-blog', color: '#2B2B29' },
@@ -118,7 +120,6 @@ export const works: Work[] = [
 // images = works/<名前>/ の画像を小さなサムネイルとして表示（タップで全画面）
 export const lab: { title: string; note: string; status: string; images?: string }[] = [
   { title: '三田春日神社 3D', note: '境内を歩いて参拝できるサイト', status: 'In progress', images: 'kasuga-3d' },
-  { title: 'Movie Dictation', note: '洋画のセリフで穴埋めリスニング', status: 'Concept' },
   { title: 'Robi × AI', note: '組み立てたロボットに知能を', status: 'Concept' },
 ];
 
