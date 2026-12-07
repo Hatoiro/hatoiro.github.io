@@ -70,6 +70,7 @@ export const issues: Issue[] = [
       { m: '03', tag: 'Education', title: '開成高校 卒業' },
       { m: '04', tag: 'Education', title: '東京大学 入学', body: '経済を学びはじめる。' },
       { m: '04', tag: 'Work', title: 'HIRAC FUND でインターン開始', body: 'Money Forward Venture Partners のアシスタントとして、スタートアップ投資の現場へ。' },
+      { m: '06–07', tag: 'Writing', title: 'note「レポート深掘りシリーズ」開始', href: '/reading-room/', body: '海外の金融機関のレポートを読んで深掘る。#1 Goldman Sachs（金の価値）、#2 J.P.Morgan（ドル離れ）、#3 Morgan Stanley（関税戦争）。' },
     ],
   },
   {
