@@ -213,6 +213,11 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
                   <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
                   <span class="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#F3EFE6"></path></svg></span>
                 </a>
+              ) : pages.length > 1 && w.kind !== 'Print' ? (
+                <button type="button" class="media shot" data-lb-src={pages[0].full} data-lb-group={`work-${w.images}`} data-lb-cap={`${w.title} · 1`} aria-label={`${w.title} の画像を見る（${pages.length}枚）`}>
+                  <img src={pages[0].thumb} alt="" loading="lazy" />
+                  <span class="pages">{pages.length} images</span>
+                </button>
               ) : pages.length && w.url ? (
                 <a class="media shot" href={w.url}>
                   <img src={pages[0].thumb} alt={`${w.title} の画面`} loading="lazy" />
