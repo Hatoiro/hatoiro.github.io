@@ -44,7 +44,7 @@ export const podcast = {
 export const instagram = { handle: 'hato_iro', url: 'https://www.instagram.com/hato_iro/' };
 
 // ---------- 年譜：各年は雑誌の「号」 ----------
-export type Entry = { m: string; tag: 'Education' | 'Work' | 'Journey' | 'Podcast' | 'Photo' | 'Lab'; title: string; body?: string; roll?: string };   // roll = 旅のページ（photos/ のフォルダ名）へリンク
+export type Entry = { m: string; tag: 'Education' | 'Work' | 'Journey' | 'Podcast' | 'Photo' | 'Lab'; title: string; body?: string; roll?: string; href?: string };   // roll = 旅のページ（photos/ のフォルダ名）へリンク、href = 外のページへリンク
 export type Issue = { id: string; tab: string; big: string; kicker: string; theme: string; tone: string; lines: { k: string; v: string }[]; entries: Entry[] };
 
 export const issues: Issue[] = [
@@ -86,6 +86,8 @@ export const issues: Issue[] = [
       { m: '09', tag: 'Journey', title: 'Kenya Study Tour', roll: '2026_kenya', body: '現地の経済と、電子決済を見に行く。' },
       { m: '11', tag: 'Work', title: 'QUIET FLIGHT 公開', body: '世界の空港を巡る、集中のためのフライトアプリ。' },
       { m: '11', tag: 'Lab', title: '三田春日神社 3D', body: '境内を歩いて参拝できるサイト。制作中。' },
+      { m: '12', tag: 'Work', title: 'Lecture Tracker 公開', href: 'https://hatoiro.github.io/lecture-tracker/', body: '講義の音声を聞いて、先生がいま話しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、誰でもそのまま使える。' },
+      { m: '12', tag: 'Work', title: 'Lecture Tracker 留学生向け（β）', href: 'https://hatoiro.github.io/lecture-tracker/?for=intl', body: '日本語の講義を受ける留学生に、英訳と対訳の用語集を添える拡張を試験公開。' },
     ],
   },
 ];
