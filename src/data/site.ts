@@ -97,7 +97,7 @@ export const currentIssue = '2026';
 // ---------- アクセス解析 ----------
 // GoatCounter（Cookie を使わない、軽い無料の解析）のコード。https://www.goatcounter.com/ で作った「〇〇.goatcounter.com」の〇〇を入れる。
 // 空のあいだは何も読み込まない
-export const goatcounter = '';
+export const goatcounter = 'hatoiro';
 
 // ---------- 作品 ----------
 // kind = 種類（Web app / Video / Print など）、year = 制作年
