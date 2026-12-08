@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://hatoiro.github.io',
   build: { format: 'directory' },
-  integrations: [sitemap({ i18n: { defaultLocale: 'ja', locales: { ja: 'ja-JP', en: 'en-US' } }, filter: (page) => !/\/(photos|podcast|about)\/$/.test(page) && !page.includes('/404') })],
+  integrations: [sitemap({ i18n: { defaultLocale: 'ja', locales: { ja: 'ja-JP', en: 'en-US' } }, filter: (page) => !/\/(photos|podcast|about|lab)\/$/.test(page) && !page.includes('/404') })],
   // 部屋の名前に合わせて URL を変えたので、古い URL は新しい部屋へ案内する
-  redirects: { '/photos': '/darkroom', '/podcast': '/studyroom', '/about': '/front-room' },
+  redirects: { '/photos': '/darkroom', '/podcast': '/studyroom', '/about': '/front-room', '/lab': '/#lab', '/en/lab': '/en/#lab' },
 });

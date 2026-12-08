@@ -261,9 +261,14 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
               )}
               {pages.slice(1).map((pg, k) => <span hidden data-lb-src={pg.full} data-lb-group={`work-${w.images}`} data-lb-cap={`${w.title} · ${k + 2}`}></span>)}
               <p class="meta">{meta}</p>
-              <h3>{w.title}</h3>
+              <h3>{w.page ? <a href={L(`/lab/${w.page.replace('#', '/#')}`)}>{w.title}</a> : w.title}</h3>
               <p class="wbody">{w.body}</p>
-              {w.url && <a class="wlink" href={w.url}>{w.cta ?? T.open} →</a>}
+              {(w.url || w.page) && (
+                <p class="wlinks">
+                  {w.url && <a class="wlink" href={w.url}>{w.cta ?? T.open} →</a>}
+                  {w.page && <a class="wlink sub" href={L(`/lab/${w.page.replace('#', '/#')}`)}>{T.details}</a>}
+                </p>
+              )}
             </article>
           );
         })}
@@ -496,6 +501,11 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
   .media.shot:hover img { transform: scale(1.03); }
   .wlink { align-self: flex-start; font-weight: var(--w-bold); color: var(--red); text-decoration: none; }
   .wlink:hover { text-decoration: underline; }
+  .wlinks { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; }
+  .wlink.sub { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; font-weight: var(--w-text); }
+  .wlink.sub:hover { color: var(--red); text-decoration-color: currentColor; }
+  .work h3 a { text-decoration: none; }
+  .work h3 a:hover { color: var(--red); }
   .work h3 { margin: 0; font-size: 22px; font-weight: var(--w-black); line-height: 1.35; }
   .wbody { margin: 0; color: #3D3A35; }
   .lab { margin-top: 64px; max-width: 760px; }

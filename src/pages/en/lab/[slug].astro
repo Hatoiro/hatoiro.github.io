@@ -1,0 +1,6 @@
+---
+import View from '../../../views/WorkPage.astro';
+import { workPages } from '../../../data/lab';
+export const getStaticPaths = () => workPages.map((p) => ({ params: { slug: p.slug } }));
+---
+<View />

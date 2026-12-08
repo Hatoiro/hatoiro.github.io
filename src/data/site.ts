@@ -94,24 +94,30 @@ export const issues: Issue[] = [
 ];
 export const currentIssue = '2026';
 
+// ---------- アクセス解析 ----------
+// GoatCounter（Cookie を使わない、軽い無料の解析）のコード。https://www.goatcounter.com/ で作った「〇〇.goatcounter.com」の〇〇を入れる。
+// 空のあいだは何も読み込まない
+export const goatcounter = '';
+
 // ---------- 作品 ----------
 // kind = 種類（Web app / Video / Print など）、year = 制作年
 // youtube = YouTube の動画URL（入れるとサムネイル付きで表示。空なら非表示）
 // images = works/ の中のフォルダ名（パンフレットのページなど。タップで全画面）
 // url = 作品のサイト（画像をタップするとそこへ飛ぶ）。url がなく images があれば、タップで全画面
-export type Work = { title: string; kind: string; year: string; body: string; url?: string; cta?: string; youtube?: string; images?: string; color?: string };
+// page = 詳しいページ（src/data/lab.ts の slug）。あるとカードに「詳しく見る」が付く
+export type Work = { title: string; kind: string; year: string; body: string; url?: string; cta?: string; youtube?: string; images?: string; color?: string; page?: string };
 export const featuredWork: Work = {
-  title: 'QUIET FLIGHT', kind: 'Web app', year: '2026',
+  title: 'QUIET FLIGHT', kind: 'Web app', year: '2026', page: 'quiet-flight',
   body: '時間をセットして、世界の空港へ飛ぶ集中タイマー。出発案内板で行き先を選び、搭乗券を受け取って離陸する。',
   url: 'https://hatoiro.github.io/quiet-flight/',
   cta: '搭乗する',
   images: 'quiet-flight',
 };
 export const works: Work[] = [
-  { title: 'Lecture Tracker', kind: 'Web app', year: '2026', body: '講義の音声を聞きながら、先生がいま説明しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、音声は外に送らない。', url: 'https://hatoiro.github.io/lecture-tracker/', cta: '実際に使ってみる', images: 'lecture-tracker' },
-  { title: 'Lecture Tracker for International Students (β)', kind: 'Web app', year: '2026', body: 'For international students taking lectures in Japanese. Adds a translation (English, Chinese, Korean, Vietnamese and more) under the live transcript and to the technical terms on the slides, and saves bilingual notes after class. Translation runs on your own computer.', url: 'https://hatoiro.github.io/lecture-tracker/?for=intl', cta: 'Try it', images: 'lecture-tracker-intl' },
-  { title: 'Movie Dictation', kind: 'Chrome extension', year: '2026', body: 'YouTube・Netflix・Prime Video の英語字幕で、穴埋めディクテーション。1行ごとに止まって聞き取りを入力し、和訳や難しい単語の意味も確かめられる。', url: 'https://chromewebstore.google.com/detail/dhkoeeomdpfeflphckminkpianknockl', cta: 'Chrome に追加する', images: 'movie-dictation', color: '#1C2433' },
-  { title: 'JARVIS', kind: 'Local AI', year: '2026', body: 'MacBook Pro 1台の中だけで動く、自分専用の音声アシスタント。「Hey Jarvis」と呼ぶと、天気や予定、調べもの、タイマーや音楽の操作に声で答える。iPhone や Apple Watch からも話しかけられる。無料・ローカルで、外のAIには頼らない。', images: 'jarvis', color: '#0D0D0C' },
+  { title: 'Lecture Tracker', kind: 'Web app', year: '2026', body: '講義の音声を聞きながら、先生がいま説明しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、音声は外に送らない。', url: 'https://hatoiro.github.io/lecture-tracker/', cta: '実際に使ってみる', images: 'lecture-tracker', page: 'lecture-tracker' },
+  { title: 'Lecture Tracker for International Students (β)', kind: 'Web app', year: '2026', body: 'For international students taking lectures in Japanese. Adds a translation (English, Chinese, Korean, Vietnamese and more) under the live transcript and to the technical terms on the slides, and saves bilingual notes after class. Translation runs on your own computer.', url: 'https://hatoiro.github.io/lecture-tracker/?for=intl', cta: 'Try it', images: 'lecture-tracker-intl', page: 'lecture-tracker#intl' },
+  { title: 'Movie Dictation', kind: 'Chrome extension', year: '2026', body: 'YouTube・Netflix・Prime Video の英語字幕で、穴埋めディクテーション。1行ごとに止まって聞き取りを入力し、和訳や難しい単語の意味も確かめられる。', url: 'https://chromewebstore.google.com/detail/dhkoeeomdpfeflphckminkpianknockl', cta: 'Chrome に追加する', images: 'movie-dictation', color: '#1C2433', page: 'movie-dictation' },
+  { title: 'JARVIS', kind: 'Local AI', year: '2026', body: 'MacBook Pro 1台の中だけで動く、自分専用の音声アシスタント。「Hey Jarvis」と呼ぶと、天気や予定、調べもの、タイマーや音楽の操作に声で答える。iPhone や Apple Watch からも話しかけられる。無料・ローカルで、外のAIには頼らない。', images: 'jarvis', color: '#0D0D0C', page: 'jarvis' },
   { title: '三田春日神社 例大祭2026', kind: 'Video', year: '2026', body: '3年に1度の、三田春日神社の例大祭の映像。大雨の中、記録と映像美の追求を試みた。', youtube: 'https://youtu.be/F0lGEvlRDMo' },
   { title: 'HIRAC FUND ウェブサイト リニューアル', kind: 'Website', year: '2026.04 — 06', body: 'コーポレートサイトのリニューアルPJを主導。デザイン、バックオフィス、社内の要望をつなぎながら、複数の部署を横断して指揮をとった。', url: 'https://www.hirac.co.jp/', cta: 'サイトを見る', images: 'hirac-hp', color: '#14213D' },
   { title: 'HIRAC FUND メンバーインタビュー', kind: 'Writing', year: '2026.08 —', body: 'HIRAC FUND のメンバーにインタビューし、紹介記事を執筆している。', images: 'hirac-blog', color: '#2B2B29' },
