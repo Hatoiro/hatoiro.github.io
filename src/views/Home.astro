@@ -10,6 +10,7 @@ import { langOf, t, localize } from '../i18n';
 import Lightbox from '../components/Lightbox.astro';
 import photos from '../data/photos.json';
 import episodes from '../data/episodes.json';
+import { places, mapPos } from '../data/places';
 
 const lang = langOf(Astro.url);
 const T = t(lang);
@@ -33,7 +34,9 @@ const trips = [...mapRolls.filter((r) => r.year), ...mapRolls.filter((r) => !r.y
   return { id: r.id, name: j.title ?? r.label, period: j.period ?? (r.period || r.note || ''), place: j.place ?? '', img: r.frames[0].full, count: r.frames.length, learnings: (j.learnings ?? []).reduce((n, g) => n + g.items.length, 0) };
 });
 const MAP_FIRST = 4; // トップで最初に見せる数。残りは「もっと見る」で開く
+const pins = trips.filter((t) => places[t.id]).map((t) => ({ ...t, ...mapPos(places[t.id].at), side: places[t.id].side ?? 'r' }));
 const shownWorks = [featuredWork, ...works].filter((w) => (w.kind === 'Video' ? !!ytId(w.youtube) : true));
+const LAB_FIRST = 6, LAB_FIRST_MOBILE = 4; // Lab room で最初に見せる数（PC / スマホ）
 const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d: ((i * 0.07) % 1.3).toFixed(2) }));
 ---
 <Base>
@@ -137,6 +140,16 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
           </div>
           <p class="lede">{hub.mapLede}</p>
         </div>
+        {pins.length > 0 && (
+          <div class="world">
+            <img src="/map/world.svg" alt="" width="1000" height="470" loading="lazy" decoding="async" />
+            {pins.map((p) => (
+              <a class={`pin ${p.side}`} href={L(`/darkroom/${p.id}/`)} style={`left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%`} aria-label={p.name}>
+                <span class="dot"></span><span class="lbl">{p.name}</span>
+              </a>
+            ))}
+          </div>
+        )}
         <ul class="trips" id="trips">
           {trips.map((t, i) => (
             <li class={i >= MAP_FIRST ? 'more' : ''}>
@@ -213,13 +226,13 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
     <section id="lab" class="wrap band works" data-nosnippet>
       <p class="kicker">{hub.worksKicker}</p>
       <h2 class="sec-title">Lab <span class="thin">room</span></h2>
-      <div class="works-grid">
-        {shownWorks.map((w) => {
+      <div class="works-grid" id="works-grid">
+        {shownWorks.map((w, i) => {
           const id = ytId(w.youtube);
           const pages = w.images ? workImages[w.images] ?? [] : [];
           const meta = [w.kind, w.year].filter(Boolean).join(' · ');
           return (
-            <article class="work">
+            <article class={`work${i >= LAB_FIRST ? ' more' : ''}${i >= LAB_FIRST_MOBILE ? ' more-m' : ''}`}>
               {id ? (
                 <a class="media video" href={w.youtube}>
                   <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
@@ -255,6 +268,11 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
           );
         })}
       </div>
+      {shownWorks.length > LAB_FIRST_MOBILE && (
+        <button type="button" class={`more-btn${shownWorks.length > LAB_FIRST ? '' : ' m-only'}`} aria-controls="works-grid" aria-expanded="false" data-more={T.seeAll(shownWorks.length)} data-less={T.close}>
+          {T.seeAll(shownWorks.length)}
+        </button>
+      )}
       <div class="lab">
         <p class="lab-head">{hub.labHead}</p>
         <ul>
@@ -410,6 +428,24 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
   .more-btn { display: block; margin: 40px auto 0; padding: 14px 28px; border: 1px solid var(--ink); background: none; color: var(--ink); font: 400 12px var(--f-mono); letter-spacing: 0.12em; cursor: pointer; transition: background 0.2s, color 0.2s; }
   .more-btn:hover { background: var(--ink); color: var(--ivory); }
   .trip-tags .learn { border-color: var(--red); color: var(--red); }
+  .trip-tags { flex-wrap: wrap; }
+  @media (max-width: 600px) {
+    .trips { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+    .trip-name { font-size: 28px; }
+    .trip-meta { font-size: 11px; line-height: 1.5; }
+    .trip-tags { font-size: 10px; gap: 6px; }
+    .trip-tags span { padding: 2px 6px; }
+  }
+
+  /* 旅の地図：地図は別ファイルの画像（軽い）。ピンだけ HTML で重ねる */
+  .world { position: relative; margin: 0 0 48px; }
+  .world img { width: 100%; height: auto; }
+  .pin { position: absolute; display: flex; align-items: center; gap: 8px; transform: translate(-5px, -50%); text-decoration: none; font: 400 11px var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+  .pin.l { flex-direction: row-reverse; transform: translate(calc(-100% + 5px), -50%); }
+  .pin .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(181, 52, 28, 0.16); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .pin:hover .dot, .pin:focus-visible .dot { transform: scale(1.35); box-shadow: 0 0 0 7px rgba(181, 52, 28, 0.18); }
+  .pin .lbl { padding: 2px 6px; background: rgba(243, 239, 230, 0.86); }
+  @media (max-width: 700px) { .world { margin-bottom: 32px; } .pin .lbl { display: none; } .pin .dot { width: 8px; height: 8px; box-shadow: 0 0 0 3px rgba(181, 52, 28, 0.16); } .pin, .pin.l { transform: translate(-4px, -50%); padding: 6px 0; } }
   .reading { border-bottom: 1px solid var(--ink); }
   .ja-note { margin: 10px 0 0; font: 400 12px var(--f-mono); color: var(--muted); }
   .reading-more { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; }
@@ -437,6 +473,14 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
   .meta { margin: 0; font: 400 11px var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   .meta.light { color: #F5B841; }
   .work { display: flex; flex-direction: column; gap: 10px; }
+  .works-grid .work.more { display: none; }
+  .works-grid.open .work.more { display: flex; animation: rise 0.45s ease both; }
+  .more-btn.m-only { display: none; }
+  @media (max-width: 600px) {
+    .works-grid .work.more-m { display: none; }
+    .works-grid.open .work.more-m { display: flex; animation: rise 0.45s ease both; }
+    .more-btn.m-only { display: block; }
+  }
   .media { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 2; overflow: hidden; border: 0; padding: 0; width: 100%; }
   .media.video img { width: 100%; height: 100%; object-fit: cover; }
   .media.print { cursor: zoom-in; padding: 18px; }

@@ -56,6 +56,15 @@ button { font: inherit; color: inherit; }
 .sec-title { margin: 12px 0 0; font: 400 clamp(56px, 9vw, 120px)/0.9 var(--f-serif); letter-spacing: -0.02em; }
 .sec-title .thin { font-style: italic; }
 
+/* ページの移動：前のページが消え、次のページが少し下から浮かぶ（対応ブラウザだけ。JS なし） */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 0.22s ease-in both vt-out; }
+::view-transition-new(root) { animation: 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) 0.06s both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
