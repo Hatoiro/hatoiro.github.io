@@ -6,21 +6,24 @@ const T = t(lang);
 const other = lang === 'en' ? 'ja' : 'en';
 // 切り替えたら、その言語のページの一番上から（#archive などの位置は引き継がない）
 const switchHref = pathIn(other, Astro.url.pathname);
+// sec = トップページでその部屋にあたる場所（スクロールに合わせて印がつく）。page = その部屋の専用ページ
 const nav = [
-  { href: '/#studyroom', label: 'Studyroom' },
-  { href: '/darkroom/', label: 'Darkroom' },
-  { href: '/#map', label: 'Map room' },
-  { href: '/reading-room/', label: 'Reading room' },
-  { href: '/#archive', label: 'Archive room' },
-  { href: '/#lab', label: 'Lab room' },
-  { href: '/front-room/', label: 'Front room' },
+  { href: '/#studyroom', label: 'Studyroom', sec: 'studyroom', page: '/studyroom/' },
+  { href: '/darkroom/', label: 'Darkroom', sec: 'darkroom', page: '/darkroom/' },
+  { href: '/#map', label: 'Map room', sec: 'map' },
+  { href: '/reading-room/', label: 'Reading room', sec: 'reading', page: '/reading-room/' },
+  { href: '/#archive', label: 'Archive room', sec: 'archive' },
+  { href: '/#lab', label: 'Lab room', sec: 'lab', page: '/lab/' },
+  { href: '/front-room/', label: 'Front room', page: '/front-room/' },
 ];
+const here = pathIn('ja', Astro.url.pathname);
+const isCurrent = (page?: string) => !!page && here.startsWith(page);
 ---
 <header class="site-header">
   <div class="wrap bar" data-nosnippet>
     <a href={localize(lang, '/')} class="mark"><span class="ja">石黒晴翔</span><span class="en">Haruto Ishiguro</span></a>
     <nav aria-label={T.navLabel}>
-      {nav.map((n) => <a href={localize(lang, n.href)}>{n.label}</a>)}
+      {nav.map((n) => <a href={localize(lang, n.href)} data-sec={n.sec} aria-current={isCurrent(n.page) ? 'page' : undefined}>{n.label}</a>)}
       <a href={localize(lang, '/room/')} class="room">My room ↗</a>
     </nav>
     <a href={switchHref} class="lang" hreflang={other} lang={other} aria-label={T.switchAria} title={T.switchTo}>
@@ -30,8 +33,45 @@ const nav = [
   </div>
 </header>
 
+<script>
+  // 下にスクロールしている間はヘッダーを引っ込め、上に戻すと出す（スマホで画面を広く使うため）
+  const hdr = document.querySelector<HTMLElement>('.site-header');
+  let lastY = scrollY, ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking || !hdr) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY, dy = y - lastY;
+      if (Math.abs(dy) > 6) { hdr.classList.toggle('tuck', dy > 0 && y > 240); lastY = y; }
+      ticking = false;
+    });
+  }, { passive: true });
+  hdr?.addEventListener('focusin', () => hdr.classList.remove('tuck'));
+
+  // トップページ：いま見ている部屋に印をつける
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.site-header nav a[data-sec]')];
+  const secs = links.map((a) => document.getElementById(a.dataset.sec!)).filter((el): el is HTMLElement => !!el);
+  const navEl = document.querySelector<HTMLElement>('.site-header nav');
+  if (secs.length && 'IntersectionObserver' in window) {
+    const seen = new Map<string, boolean>();
+    const mark = () => {
+      const id = secs.find((el) => seen.get(el.id))?.id;
+      links.forEach((a) => {
+        const on = a.dataset.sec === id;
+        a.classList.toggle('here', on);
+        if (on && navEl && navEl.scrollWidth > navEl.clientWidth) {
+          const l = a.offsetLeft - navEl.clientWidth / 2 + a.offsetWidth / 2;
+          navEl.scrollTo({ left: l, behavior: 'smooth' });
+        }
+      });
+    };
+    const io = new IntersectionObserver((es) => { es.forEach((e) => seen.set(e.target.id, e.isIntersecting)); mark(); }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach((el) => io.observe(el));
+  }
+</script>
+
 <style>
-  .site-header { position: sticky; top: 0; z-index: 20; background: rgba(243, 239, 230, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--ink); transition: background 0.35s, color 0.35s, border-color 0.35s; }
+  .site-header { position: sticky; top: 0; z-index: 20; background: rgba(243, 239, 230, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--ink); transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.35s ease; view-transition-name: site-header; }
   .site-header.on-cover { background: var(--cover-tone, #26221E); color: #F3EFE6; border-bottom-color: transparent; }
   .site-header.on-cover a:hover { color: #FF6A4D; }
   .site-header.on-cover nav .room { color: #FF6A4D; }
@@ -40,10 +80,23 @@ const nav = [
   .mark .ja { font-size: 19px; font-weight: var(--w-black); letter-spacing: 0.16em; }
   .mark .en { font: italic 400 18px var(--f-serif); }
   nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 22px; font: 400 12px var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; }
-  nav a { text-decoration: none; padding-block: 6px; }
+  nav a { position: relative; text-decoration: none; padding-block: 6px; }
+  nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 1px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+  nav a.here::after, nav a[aria-current='page']::after { transform: scaleX(1); }
+  nav a.here, nav a[aria-current='page'] { color: var(--red); }
+  .site-header.on-cover nav a.here { color: #FF6A4D; }
   nav .room { color: var(--red); }
   .lang { display: inline-flex; font: 400 12px var(--f-mono); letter-spacing: 0.08em; text-decoration: none; align-items: center; gap: 6px; padding: 5px 10px; margin-block: -1px; border: 1px solid currentColor; border-radius: 999px; line-height: 1; }
   .lang:hover { background: var(--ink); color: var(--ivory); }
   .site-header.on-cover .lang:hover { background: #F3EFE6; color: #111010; }
-  @media (max-width: 600px) { .mark .en { display: none; } nav { order: 3; width: 100%; margin-left: 0; gap: 4px 16px; font-size: 11px; } .lang { order: 2; } }
+  /* スマホ：メニューは1行にして横にスクロール（2行で画面を取らないように） */
+  @media (max-width: 600px) {
+    .site-header.tuck { transform: translateY(-100%); }
+    .bar { padding-block: 10px 0; gap: 6px 16px; }
+    .mark .en { display: none; }
+    .lang { order: 2; }
+    nav { order: 3; width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 4px; flex-wrap: nowrap; gap: 18px; font-size: 11px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { flex: none; white-space: nowrap; padding-block: 8px; }
+  }
 </style>

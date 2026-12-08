@@ -47,6 +47,11 @@ const siteLd = Astro.url.pathname === '/' ? JSON.stringify({
   <meta property="og:locale" content={T.ogLocale} />
   {siteLd && <script type="application/ld+json" set:html={siteLd} />}
   <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={lang === 'en' ? 'Haruto Ishiguro — portfolio' : '石黒晴翔（いしぐろ はると）のポートフォリオ'} />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#111010" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />

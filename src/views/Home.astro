@@ -20,7 +20,7 @@ const { profile, podcast, instagram, issues, currentIssue, featuredWork, works, 
 type Ep = { id: string; title: string; published: string; thumbnail: string; url: string };
 const eps = episodes as Ep[];
 const latest = eps[0];
-const recent = eps.slice(1, 5);
+const recent = eps.slice(1, 4); // 右の列に出す、前の3回
 const fmt = (d?: string) => d ? d.slice(0, 10).replaceAll('-', '.') : '';
 const covers = photos.covers as Record<string, string>;
 const workImages = (photos as { works?: Record<string, { thumb: string; full: string; title: string }[]> }).works ?? {};
@@ -69,7 +69,7 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
       <div class="head">
         <div>
           <p class="kicker">{hub.podcastKicker}</p>
-          <h2 class="sec-title">noisy<span class="thin">studyroom</span></h2>
+          <h2 class="sec-title long">noisy<span class="thin">studyroom</span></h2>
         </div>
         <p class="lede">{podcast.tagline}{podcast.about.replace(podcast.tagline, '')}</p>
       </div>
@@ -85,6 +85,16 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
             {T.inJapanese && <p class="ja-note">{T.inJapanese}</p>}
           </div>
           <div class="eq" aria-hidden="true">{bars.map((b) => <span style={`height:${b.h}%;animation-delay:${b.d}s`}></span>)}</div>
+          {recent.length > 0 && (
+            <div class="eps">
+              <p class="eps-head">{T.earlier}</p>
+              <ul>
+                {recent.map((e) => (
+                  <li><a href={e.url}><span class="d">{fmt(e.published)}</span><span class="t">{e.title}</span></a></li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div class="btns">
             <a class="btn solid" href={latest?.url ?? podcast.youtube}>{T.watchYouTube}</a>
             {podcast.spotify && <a class="btn" href={podcast.spotify}>Spotify</a>}
@@ -93,13 +103,6 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
           </div>
         </div>
       </div>
-      {recent.length > 0 && (
-        <ul class="eps">
-          {recent.map((e) => (
-            <li><a href={e.url}><img src={e.thumbnail} alt="" loading="lazy" /><span class="d">{fmt(e.published)}</span><span class="t">{e.title}</span></a></li>
-          ))}
-        </ul>
-      )}
     </section>
 
     <!-- ===== Darkroom ===== -->
@@ -360,24 +363,26 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
   .band { padding-block: clamp(72px, 10vw, 120px); }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; }
   .lede { margin: 0; max-width: 380px; font-size: 16px; }
+  .sec-title.long { font-size: min(clamp(56px, 9vw, 120px), 11.4vw); }
   .pod { display: flex; flex-wrap: wrap; gap: 32px; }
   .pod-thumb { flex: 999 1 600px; position: relative; aspect-ratio: 16 / 9; background: #1C1A18; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .pod-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .pod-ph { font: italic 400 clamp(36px, 6vw, 72px) var(--f-serif); color: #EDE9DF; }
   .play { position: absolute; left: 28px; bottom: 28px; width: 84px; height: 84px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
   .pod-thumb:hover .play { transform: scale(1.06); }
-  .pod-side { flex: 1 1 320px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .pod-side { flex: 1 1 320px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
   .pod-meta { margin: 0 0 8px; font: 400 12px var(--f-mono); color: var(--muted); }
   .pod-title { margin: 0; font-size: 26px; font-weight: var(--w-black); line-height: 1.45; }
-  .eq { display: flex; align-items: center; gap: 3px; height: 64px; }
+  .eq { display: flex; align-items: center; gap: 3px; height: 48px; }
   .eq span { flex: 1 1 0; background: var(--ink); transform-origin: center; animation: eq 1.3s ease-in-out infinite; }
   @keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .eps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px; }
-  .eps a { display: flex; flex-direction: column; gap: 8px; text-decoration: none; border-top: 1px solid var(--ink); padding-top: 14px; }
-  .eps img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
-  .eps .d { font: 400 11px var(--f-mono); color: var(--muted); }
-  .eps .t { font-size: 15px; font-weight: var(--w-bold); line-height: 1.5; }
+  .eps-head { margin: 0 0 6px; font: 400 11px var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .eps ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .eps a { display: flex; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .eps .d { flex: none; width: 74px; font: 400 11px var(--f-mono); color: var(--muted); }
+  .eps .t { font-size: 14px; font-weight: var(--w-bold); line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .eps a:hover .t { color: var(--red); }
 
   .darkroom-band { position: relative; padding-block: clamp(80px, 10vw, 120px); overflow: hidden; }
   .darkroom-band::before { content: ''; position: absolute; left: 50%; top: -360px; width: 1300px; height: 760px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(190, 40, 22, 0.22), transparent); pointer-events: none; }
