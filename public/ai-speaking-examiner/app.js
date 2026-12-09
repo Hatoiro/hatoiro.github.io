@@ -32,7 +32,7 @@ function freshState() {
 }
 
 // ---------- UI ----------
-function show(view) { for (const v of ["startView", "liveView", "resultView"]) $(v).hidden = v !== view; }
+function show(view) { for (const v of ["startView", "liveView", "resultView"]) $(v).hidden = v !== view; document.body.dataset.view = view; scrollTo(0, 0); }
 function setStatus(t) { $("status").textContent = t; }
 function setPart(p) { S.part = p; $("stageLabel").textContent = `${S.exam.name} — ${p}`; }
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -348,7 +348,7 @@ function drawOrb(t) {
   g.clearRect(0, 0, W, H);
   const r0 = 90 + smoothEx * 60;
   g.beginPath(); g.arc(W / 2, H / 2, r0 + 30 + smoothMe * 40, 0, Math.PI * 2);
-  g.strokeStyle = `rgba(247,37,133,${0.15 + smoothMe * 0.8})`; g.lineWidth = 3; g.stroke();
+  g.strokeStyle = `rgba(22,163,74,${0.15 + smoothMe * 0.8})`; g.lineWidth = 3; g.stroke();
   for (let i = 0; i < 3; i++) {
     g.beginPath();
     for (let a = 0; a <= Math.PI * 2 + 0.01; a += 0.05) {
@@ -356,10 +356,10 @@ function drawOrb(t) {
       const x = W / 2 + Math.cos(a) * (r0 + wob - i * 12), y = H / 2 + Math.sin(a) * (r0 + wob - i * 12);
       a === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
     }
-    g.strokeStyle = `rgba(76,201,240,${0.9 - i * 0.25})`; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = `rgba(228,162,58,${0.9 - i * 0.25})`; g.lineWidth = 2; g.stroke();
   }
   const grad = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, r0);
-  grad.addColorStop(0, `rgba(76,201,240,${0.25 + smoothEx * 0.5})`); grad.addColorStop(1, "rgba(76,201,240,0)");
+  grad.addColorStop(0, `rgba(228,162,58,${0.25 + smoothEx * 0.5})`); grad.addColorStop(1, "rgba(228,162,58,0)");
   g.fillStyle = grad; g.beginPath(); g.arc(W / 2, H / 2, r0, 0, Math.PI * 2); g.fill();
   requestAnimationFrame(drawOrb);
 }
