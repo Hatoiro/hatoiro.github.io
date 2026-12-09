@@ -1,0 +1,90 @@
+{
+  "grade2": [
+    {
+      "title": "Online Medical Advice",
+      "passage": "These days, many hospitals let patients talk with doctors through video calls. This service is useful for people who live far from hospitals. However, some patients worry that doctors cannot understand their condition well without seeing them in person. Some hospitals offer video calls only for simple problems, and by doing so they try to make the service safe for patients.",
+      "q1": "According to the passage, how do some hospitals try to make the service safe for patients?",
+      "q1_model": "By offering video calls only for simple problems.",
+      "first_sentence": "One day, Mr. and Mrs. Sato were talking about their son's cold.",
+      "panels": [
+        "At home in the morning. The son is coughing in bed. Mrs. Sato says to Mr. Sato in a speech bubble: \"Let's ask a doctor online.\"",
+        "Mrs. Sato is talking to a doctor on a laptop screen while the son sits beside her. A clock on the wall shows 10:00.",
+        "Thirty minutes later. Mr. Sato is coming home from a pharmacy with a bag of medicine. The son is reading a comic book in bed."
+      ],
+      "q3": "Some people say that people today depend too much on the internet for health information. What do you think about that?",
+      "q4": "Today, more people are working from home. Do you think working from home will become more common in the future?"
+    },
+    {
+      "title": "Food Waste at Supermarkets",
+      "passage": "Supermarkets throw away a lot of food that is still safe to eat. To reduce this waste, some supermarkets now sell food that is close to its best-before date at lower prices. Customers can save money, and supermarkets can reduce the amount of food they throw away. In this way, they are able to help the environment and their customers at the same time.",
+      "q1": "According to the passage, how are some supermarkets able to help the environment and their customers at the same time?",
+      "q1_model": "By selling food that is close to its best-before date at lower prices.",
+      "first_sentence": "One day, Yuka was shopping at a supermarket with her mother.",
+      "panels": [
+        "In a supermarket. Yuka points at a shelf with a sign that says \"30% OFF\". Her mother is holding a shopping basket.",
+        "At home in the kitchen. Yuka and her mother are cooking curry together with the discounted vegetables.",
+        "At the dinner table. Yuka's father is eating the curry. Yuka is thinking about putting the leftover curry in the freezer (thought bubble)."
+      ],
+      "q3": "Some people say that schools should teach children more about cooking. What do you think about that?",
+      "q4": "These days, many convenience stores are open 24 hours a day. Do you think convenience stores need to stay open all night?"
+    },
+    {
+      "title": "Volunteer Guides",
+      "passage": "The number of foreign tourists visiting Japan has been increasing. Some local towns have started training volunteers who can guide tourists in English. These volunteers explain local history and culture, and tourists can enjoy their trips more. By using volunteer guides, local towns hope to make their areas more attractive to visitors from abroad.",
+      "q1": "According to the passage, how do local towns hope to make their areas more attractive to visitors from abroad?",
+      "q1_model": "By using volunteer guides who can explain local history and culture in English.",
+      "first_sentence": "One day, Kenta saw a poster at the station.",
+      "panels": [
+        "At a station. Kenta is looking at a poster that says \"Volunteer Guides Wanted - English Training\".",
+        "In a classroom at the town hall. Kenta is practicing English with other volunteers. A teacher is writing on the board.",
+        "In front of an old temple. Kenta is explaining something to two foreign tourists. One tourist is taking a photo."
+      ],
+      "q3": "Some people say that it is important for young people to do volunteer work. What do you think about that?",
+      "q4": "Today, many people use translation apps when they travel abroad. Do you think people still need to study foreign languages?"
+    }
+  ],
+  "pre1": [
+    {
+      "instruction": "You have one minute to prepare. This is a story about a couple who wanted to live in the countryside. You have two minutes to narrate the story. Your story should begin with the following sentence:",
+      "first_sentence": "One day, a couple was talking about their life in the city.",
+      "panels": [
+        "In a small city apartment at night. The husband says: \"The city is so crowded. Why don't we move to the countryside?\" The wife looks at a laptop showing a page about remote work.",
+        "A month later. The couple is visiting a quiet village with a real-estate agent, looking at an old house with a large garden.",
+        "Six months later. The couple has moved in. The wife is working on a laptop by a window, and the husband is planting vegetables in the garden.",
+        "In winter. Heavy snow has covered the road. The internet router shows a red light, and the wife looks worried in front of her laptop while the husband looks at the snow outside."
+      ],
+      "no1": "Please look at the fourth picture. If you were the wife, what would you be thinking?",
+      "no2": "Do you think more companies should allow their employees to work from anywhere?",
+      "no3": "Should the government do more to support people who move to rural areas?",
+      "no4": "In recent years, many old houses in Japan have been left empty. Do you think empty houses will become a serious problem in the future?"
+    },
+    {
+      "instruction": "You have one minute to prepare. This is a story about a school principal who wanted to reduce students' smartphone use. You have two minutes to narrate the story. Your story should begin with the following sentence:",
+      "first_sentence": "One day, a school principal was talking with teachers in a meeting.",
+      "panels": [
+        "In a meeting room. The principal points at a graph showing students' smartphone use increasing. He says: \"Let's ban smartphones during school hours.\"",
+        "The next week. At the school entrance, students are putting their phones in lockers. A notice says \"No Phones 8:30-15:30\".",
+        "A month later. During lunch break, students are playing basketball and talking with each other in the schoolyard.",
+        "After school. A student's mother is standing at the school gate looking worried, holding her phone with a message \"Can't reach my son\"."
+      ],
+      "no1": "Please look at the fourth picture. If you were the principal, what would you be thinking?",
+      "no2": "Do you think children today spend too much time on screens?",
+      "no3": "Should schools teach students how to use social media safely?",
+      "no4": "These days, artificial intelligence is being used in many workplaces. Do you think AI will create more jobs than it takes away?"
+    },
+    {
+      "instruction": "You have one minute to prepare. This is a story about a woman who wanted to open a café in her hometown. You have two minutes to narrate the story. Your story should begin with the following sentence:",
+      "first_sentence": "One day, a woman was walking through the shopping street in her hometown.",
+      "panels": [
+        "A quiet shopping street with many closed shops. The woman looks at an empty shop with a sign \"For Rent\" and has an idea (light bulb).",
+        "A few months later. The woman is painting the walls of the shop with friends. A banner says \"Opening Soon\".",
+        "On the opening day. Many local people, including elderly people and children, are enjoying coffee and cakes in the café.",
+        "A year later. A big chain coffee shop is opening across the street. The woman is looking at it from her café window."
+      ],
+      "no1": "Please look at the fourth picture. If you were the woman, what would you be thinking?",
+      "no2": "Do you think small local shops can survive in the future?",
+      "no3": "Should young people be encouraged to start their own businesses?",
+      "no4": "Today, more and more payments are made without cash. Do you think Japan should become a completely cashless society?"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: mediastream:; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>AI Speaking Examiner — IELTS・英検・TOEFL スピーキング模試</title>
+  <meta name="description" content="IELTS・英検・TOEFL のスピーキング試験を、本物の形式どおりに AI 採点官と声で練習できる模擬試験。" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">AI Speaking Examiner <span class="tag">β</span></div>
+    <div id="stageLabel" class="stage">待機中</div>
+    <div id="clock" class="clock"></div>
+  </header>
+
+  <!-- Start screen -->
+  <section id="startView" class="view">
+    <h1>リアルタイム・スピーキング模擬試験</h1>
+    <p class="lead">試験を選んで、採点官と声だけで会話します。ボタンを押したら、あとは話すだけ。</p>
+
+    <div id="examGrid" class="card-grid"></div>
+
+    <div class="row">
+      <span class="label">エンジン</span>
+      <label><input type="radio" name="engine" value="realtime" checked /> 本番（OpenAI Realtime・最速・有料）</label>
+      <label><input type="radio" name="engine" value="free" /> 無料（ブラウザ音声＋自分の Gemini キー）</label>
+    </div>
+    <div id="freeSettings" class="free-settings" hidden>
+      <p>無料モードは Chrome / Edge 推奨。聞き取りはブラウザの機能（Chrome では音声が Google に送られて文字になります）、
+        質問の深掘りと採点は<b>あなた自身の Gemini API キー</b>（<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio で無料発行</a>）で動きます。
+        キーはこのブラウザの中にだけ保存されます。無料枠には回数制限があり、送った内容は Google の改善に使われることがあります。</p>
+      <div class="row"><span class="label">キー</span><input id="geminiKey" type="password" placeholder="AIza..." autocomplete="off" />
+        <span class="label">モデル</span><input id="geminiModel" placeholder="gemini-3.8-flash" /></div>
+      <div class="row"><label><input type="checkbox" id="rememberKey" /> このブラウザにキーを記憶する（共用のパソコンではオフに）</label></div>
+      <p class="small-note">安全のため、Google AI Studio でキーの使い道を「Generative Language API」だけに、使えるサイトを「hatoiro.github.io」だけに制限しておくのがおすすめです。</p>
+      <p id="freeWarn" class="warn" hidden></p>
+    </div>
+    <div class="row">
+      <span class="label">モード</span>
+      <label><input type="radio" name="mode" value="exam" checked /> 本番モード（試験官は無反応・本物通り）</label>
+      <label><input type="radio" name="mode" value="practice" /> 練習モード（相づち・自然な反応あり）</label>
+    </div>
+    <div class="row">
+      <span class="label">表示</span>
+      <label><input type="radio" name="look" value="face" checked /> 採点官の顔</label>
+      <label><input type="radio" name="look" value="orb" /> 光の輪（シンプル）</label>
+    </div>
+    <div class="row">
+      <span class="label">字幕</span>
+      <label><input type="checkbox" id="captions" /> 試験中に会話の文字を表示する（本番では表示されません）</label>
+    </div>
+
+    <button id="startBtn" class="primary">試験を始める</button>
+    <p class="hint">ヘッドホン推奨（採点官の声をマイクが拾うのを防ぎます）。初回はマイクの許可が必要です。</p>
+    <p id="configWarn" class="warn" hidden></p>
+
+    <div id="history"></div>
+    <footer class="privacy">
+      <b>プライバシー</b>：このサイトにはサーバーがなく、運営者があなたの声や回答を受け取ることはありません。
+      無料エンジンでは、声はブラウザの音声認識（Chrome では Google）で文字になり、深掘りの質問と採点のためにその文字があなたの Gemini キーで Google に送られます。
+      本番エンジンでは OpenAI に送られます。キーと結果の履歴はこのブラウザの中にだけ保存されます。
+      <button id="forgetBtn" class="secondary">キーと履歴をこのブラウザから消す</button>
+    </footer>
+  </section>
+
+  <!-- Live test -->
+  <section id="liveView" class="view" hidden>
+    <div class="stagebox">
+      <div class="examiner">
+        <div id="face" class="face"></div>
+        <canvas id="orb" width="420" height="420" hidden></canvas>
+        <div id="status" class="status">接続中…</div>
+        <div id="answerTimer" class="answer-timer" hidden></div>
+      </div>
+
+      <aside id="cueCard" class="cue" hidden>
+        <div id="cueBody"></div>
+        <div id="cueTimer" class="cue-timer"></div>
+        <textarea id="notes" placeholder="メモ欄（準備時間中に使えます）"></textarea>
+        <button id="doneTalkBtn" class="secondary" hidden>話し終えた（Space）</button>
+      </aside>
+    </div>
+
+    <div id="captionsBox" class="captions" hidden></div>
+
+    <div class="controls">
+      <button id="muteBtn" class="secondary">マイク：ON</button>
+      <button id="endBtn" class="danger">試験を終了して採点</button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="resultView" class="view" hidden>
+    <h1>採点結果</h1>
+    <div id="scoring" class="status">採点中…（10〜40秒ほど）</div>
+    <div id="result"></div>
+    <p><button id="copyPromptBtn" class="secondary">採点用プロンプトをコピー（チャットで無料採点）</button>
+      <span id="scoringInfo" class="hint"></span></p>
+    <details>
+      <summary>会話の全文</summary>
+      <div id="fullTranscript" class="captions"></div>
+    </details>
+    <button id="againBtn" class="primary">もう一度受ける</button>
+  </section>
+
+  <audio id="remoteAudio" autoplay></audio>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

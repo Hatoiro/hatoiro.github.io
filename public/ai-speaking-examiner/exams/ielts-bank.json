@@ -1,0 +1,351 @@
+{
+  "part1_intro": [
+    {
+      "name": "Work or studies",
+      "questions": [
+        "Do you work or are you a student?",
+        "What do you like most about your job / your studies?",
+        "Is there anything you find difficult about it?",
+        "Would you like to change your job / field of study in the future?"
+      ]
+    },
+    {
+      "name": "Hometown",
+      "questions": [
+        "Where is your hometown?",
+        "What do you like about living there?",
+        "Has it changed much since you were a child?",
+        "Would you recommend it as a place to visit?"
+      ]
+    },
+    {
+      "name": "Home",
+      "questions": [
+        "Do you live in a house or an apartment?",
+        "Which room do you spend the most time in?",
+        "What would you like to change about your home?",
+        "Do you plan to live there for a long time?"
+      ]
+    }
+  ],
+  "part1_topics": [
+    {
+      "name": "Mornings",
+      "questions": [
+        "Are you a morning person?",
+        "What do you usually do in the morning?",
+        "Has your morning routine changed over the years?",
+        "What would your ideal morning be like?"
+      ]
+    },
+    {
+      "name": "Music",
+      "questions": [
+        "What kind of music do you enjoy?",
+        "When do you usually listen to music?",
+        "Did you learn to play an instrument as a child?",
+        "Do you think music lessons should be compulsory at school?"
+      ]
+    },
+    {
+      "name": "Weather",
+      "questions": [
+        "What's the weather like where you live?",
+        "What's your favourite kind of weather?",
+        "Does the weather affect your mood?",
+        "Has the weather in your country changed recently?"
+      ]
+    },
+    {
+      "name": "Reading",
+      "questions": [
+        "Do you enjoy reading?",
+        "What did you like to read when you were younger?",
+        "Do you prefer paper books or e-books?",
+        "Is there a book you would like to read again?"
+      ]
+    },
+    {
+      "name": "Public transport",
+      "questions": [
+        "How do you usually travel around your city?",
+        "Is public transport good where you live?",
+        "Did you use public transport more as a child?",
+        "What would improve transport in your area?"
+      ]
+    },
+    {
+      "name": "Gifts",
+      "questions": [
+        "Do you like giving gifts?",
+        "What was the last gift you received?",
+        "Is it difficult to choose gifts for people?",
+        "Do people in your country give gifts on special occasions?"
+      ]
+    },
+    {
+      "name": "Photographs",
+      "questions": [
+        "Do you like taking photos?",
+        "What do you usually take photos of?",
+        "Do you prefer taking photos with a phone or a camera?",
+        "Do you ever print your photos?"
+      ]
+    },
+    {
+      "name": "Snacks",
+      "questions": [
+        "Do you often eat snacks?",
+        "What snacks did you like as a child?",
+        "Do you think snacks are unhealthy?",
+        "Are there any traditional snacks in your country?"
+      ]
+    },
+    {
+      "name": "Noise",
+      "questions": [
+        "Do you live in a noisy area?",
+        "What kinds of noise do you dislike?",
+        "Can you concentrate in a noisy place?",
+        "Are cities getting noisier?"
+      ]
+    },
+    {
+      "name": "Walking",
+      "questions": [
+        "Do you walk a lot?",
+        "Where do you like to go for a walk?",
+        "Did you walk more when you were younger?",
+        "Do you think cities should be designed for walking?"
+      ]
+    },
+    {
+      "name": "Handwriting",
+      "questions": [
+        "Do you often write by hand?",
+        "Is your handwriting easy to read?",
+        "Do you think handwriting is still important?",
+        "How did you learn to write at school?"
+      ]
+    },
+    {
+      "name": "Sky and stars",
+      "questions": [
+        "Do you like looking at the sky?",
+        "Can you see the stars clearly where you live?",
+        "Did you learn about stars at school?",
+        "Would you like to travel to space?"
+      ]
+    }
+  ],
+  "part2": [
+    {
+      "card": {
+        "title": "Describe a skill you learned that took a long time to master.",
+        "bullets": [
+          "what the skill is",
+          "when and how you learned it",
+          "what difficulties you had",
+          "and explain how you feel about this skill now."
+        ]
+      },
+      "roundOff": [
+        "Do you still use this skill often?",
+        "Would you like to teach it to others?"
+      ],
+      "part3": {
+        "theme": "Learning skills",
+        "questions": [
+          "What skills do young people need most today?",
+          "Is it better to learn a skill from a teacher or by yourself, for example online?",
+          "Why do some people give up learning a new skill?",
+          "Do you think schools focus too much on academic subjects rather than practical skills?",
+          "How might the skills employers want change in the next twenty years?",
+          "Some people say that talent matters more than practice. What's your view?"
+        ]
+      }
+    },
+    {
+      "card": {
+        "title": "Describe a place you visited that was very crowded.",
+        "bullets": [
+          "where it was",
+          "when you went there",
+          "why it was crowded",
+          "and explain how you felt about being there."
+        ]
+      },
+      "roundOff": [
+        "Would you go there again?",
+        "Do you usually avoid crowded places?"
+      ],
+      "part3": {
+        "theme": "Cities and tourism",
+        "questions": [
+          "Why do people like to visit famous places?",
+          "What problems can large numbers of tourists cause for local people?",
+          "How can governments manage overcrowding in cities?",
+          "Do you think cities will become more or less crowded in the future?",
+          "Is it fair to charge tourists more than locals to enter attractions?",
+          "How has technology changed the way people travel?"
+        ]
+      }
+    },
+    {
+      "card": {
+        "title": "Describe a time when you helped someone.",
+        "bullets": [
+          "who you helped",
+          "what the situation was",
+          "how you helped them",
+          "and explain how you felt afterwards."
+        ]
+      },
+      "roundOff": [
+        "Do you often help people around you?",
+        "Was it easy to help them?"
+      ],
+      "part3": {
+        "theme": "Helping others and community",
+        "questions": [
+          "Why do some people enjoy volunteering?",
+          "Should schools require students to do community service?",
+          "Are people less willing to help strangers than in the past?",
+          "Who should be responsible for helping elderly people: families or the government?",
+          "How can technology help people support their communities?",
+          "Do you think companies have a duty to help society?"
+        ]
+      }
+    },
+    {
+      "card": {
+        "title": "Describe a piece of technology you find difficult to use.",
+        "bullets": [
+          "what it is",
+          "when you got it",
+          "why it is difficult to use",
+          "and explain how you feel about it."
+        ]
+      },
+      "roundOff": [
+        "Have you asked anyone to help you with it?",
+        "Do you think it will get easier?"
+      ],
+      "part3": {
+        "theme": "Technology in daily life",
+        "questions": [
+          "Why do older people sometimes find new technology hard to use?",
+          "Do you think we rely too much on technology?",
+          "Should children be taught to code at primary school?",
+          "How has technology changed the way families communicate?",
+          "What are the risks of artificial intelligence making decisions for people?",
+          "Will technology make work more or less stressful in the future?"
+        ]
+      }
+    },
+    {
+      "card": {
+        "title": "Describe a decision you made that changed your life.",
+        "bullets": [
+          "what the decision was",
+          "when you made it",
+          "how you made it",
+          "and explain how it changed your life."
+        ]
+      },
+      "roundOff": [
+        "Did anyone help you make this decision?",
+        "Do you regret it at all?"
+      ],
+      "part3": {
+        "theme": "Decision making",
+        "questions": [
+          "What important decisions do young people have to make?",
+          "Should parents make decisions for their teenage children?",
+          "Why do some people find it hard to make decisions?",
+          "Is it better to make decisions quickly or to take time?",
+          "Do people have too many choices in modern life?",
+          "How do governments make decisions that affect everyone?"
+        ]
+      }
+    },
+    {
+      "card": {
+        "title": "Describe an outdoor activity you enjoyed doing.",
+        "bullets": [
+          "what the activity was",
+          "where and when you did it",
+          "who you did it with",
+          "and explain why you enjoyed it."
+        ]
+      },
+      "roundOff": [
+        "Do you do this activity often?",
+        "Would you recommend it to your friends?"
+      ],
+      "part3": {
+        "theme": "Leisure and the outdoors",
+        "questions": [
+          "Why do people spend less time outdoors than in the past?",
+          "What are the benefits for children of playing outside?",
+          "Should cities invest more in parks and green spaces?",
+          "How do leisure activities differ between generations?",
+          "Is it important for people to have hobbies?",
+          "Can outdoor tourism damage the natural environment?"
+        ]
+      }
+    },
+    {
+      "card": {
+        "title": "Describe a person who has influenced your way of thinking.",
+        "bullets": [
+          "who this person is",
+          "how you know them",
+          "what they have taught you",
+          "and explain why they have influenced you."
+        ]
+      },
+      "roundOff": [
+        "Are you still in contact with this person?",
+        "Have you told them about their influence?"
+      ],
+      "part3": {
+        "theme": "Role models and influence",
+        "questions": [
+          "What kind of people do young people admire today?",
+          "Do celebrities have a responsibility to be good role models?",
+          "How much do parents influence their children's values?",
+          "Is social media a positive or negative influence on young people?",
+          "Do teachers have as much influence as they did in the past?",
+          "Why do people sometimes change their opinions as they get older?"
+        ]
+      }
+    },
+    {
+      "card": {
+        "title": "Describe a time when you had to wait for something.",
+        "bullets": [
+          "what you were waiting for",
+          "where you were",
+          "how long you had to wait",
+          "and explain how you felt while waiting."
+        ]
+      },
+      "roundOff": [
+        "Are you usually a patient person?",
+        "What do you do when you have to wait?"
+      ],
+      "part3": {
+        "theme": "Patience and modern life",
+        "questions": [
+          "Why are people less patient nowadays?",
+          "In what situations is it important to be patient?",
+          "Do you think fast delivery services are good for society?",
+          "How can businesses reduce waiting times for customers?",
+          "Should children be taught patience? How?",
+          "Does instant access to information make us better or worse at thinking deeply?"
+        ]
+      }
+    }
+  ]
+}

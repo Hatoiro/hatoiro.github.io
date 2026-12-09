@@ -1,0 +1,69 @@
+{
+  "repeat": [
+    {
+      "context": "You are learning to welcome visitors to a university library. Listen to your supervisor and repeat what she says.",
+      "sentences": [
+        "Welcome to the main library.",
+        "The front desk is on your left.",
+        "You can borrow up to ten books at a time.",
+        "Group study rooms must be reserved a day in advance.",
+        "Please keep your voice down on the second and third floors.",
+        "If you need help finding a book, you can ask any of the staff members.",
+        "Before you leave the building, make sure that all of your borrowed items have been checked out at the desk."
+      ]
+    },
+    {
+      "context": "You are training to work at a city science museum. Listen to the manager and repeat what he says.",
+      "sentences": [
+        "The museum opens at nine.",
+        "Tickets are sold at the entrance.",
+        "Children under six can enter for free.",
+        "The planetarium show starts every hour on the hour.",
+        "Visitors are not allowed to touch the fossils in the main hall.",
+        "If a visitor loses something, please send them to the information center.",
+        "At the end of the day, we check every room to make sure that no visitors are left inside the building."
+      ]
+    },
+    {
+      "context": "You are a new student assistant at a campus sports center. Listen to the coordinator and repeat what she says.",
+      "sentences": [
+        "Please show your student card.",
+        "The pool is closed on Mondays.",
+        "Towels are available at the front counter.",
+        "You need to sign up online for the evening yoga classes.",
+        "Lockers can be used for free, but you must bring your own lock.",
+        "Students who want to join a sports team should check the notice board next to the gym.",
+        "During the exam period, the center closes two hours earlier than usual so that staff can clean the equipment."
+      ]
+    }
+  ],
+  "interview": [
+    {
+      "context": "You have agreed to take part in a research study about how students spend their free time. You will have a short online interview with a researcher.",
+      "questions": [
+        "First, could you tell me what you usually do in your free time?",
+        "How has the way you spend your free time changed since you were a child?",
+        "Some people say that students today have less free time than in the past. Do you agree? Why or why not?",
+        "If your university wanted to help students relax more, what is one thing it should do, and why?"
+      ]
+    },
+    {
+      "context": "You have agreed to take part in a research study about technology in education. You will have a short online interview with a researcher.",
+      "questions": [
+        "To begin, what kinds of technology do you use when you study?",
+        "Can you describe a time when technology helped you learn something difficult?",
+        "Some teachers think students should not use AI tools for homework. What is your opinion?",
+        "In the future, do you think online classes will replace classes in a classroom? Why or why not?"
+      ]
+    },
+    {
+      "context": "You have agreed to take part in a research study about city life. You will have a short online interview with a researcher.",
+      "questions": [
+        "First, could you tell me about the place where you live?",
+        "What do you think is the best way to get around in your town or city?",
+        "Some people prefer living in a big city, while others prefer a small town. Which do you prefer, and why?",
+        "If you could change one thing about your city to make it better for young people, what would it be?"
+      ]
+    }
+  ]
+}
