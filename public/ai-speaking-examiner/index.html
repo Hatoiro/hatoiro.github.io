@@ -53,13 +53,15 @@
           </fieldset>
 
           <fieldset class="step">
-            <legend>エンジン<span class="legend-sub">声の聞き取りと、深掘りの質問・採点に使う AI</span></legend>
-            <div class="segmented big seg-radio" role="radiogroup" aria-label="エンジン">
-              <label><input type="radio" name="engine" value="realtime" checked /><span>本番（OpenAI）</span></label>
-              <label><input type="radio" name="engine" value="free" /><span>無料（Gemini キー）</span></label>
+            <legend id="engineLegend">Gemini API キー<span class="legend-sub">深掘りの質問と採点に使います（無料）</span></legend>
+            <div id="engineChoice" hidden>
+              <div class="segmented big seg-radio" role="radiogroup" aria-label="エンジン">
+                <label><input type="radio" name="engine" value="realtime" /><span>本番（OpenAI）</span></label>
+                <label><input type="radio" name="engine" value="free" checked /><span>無料（Gemini キー）</span></label>
+              </div>
+              <p class="muted engine-note">このパソコンでサーバーが動いているので、OpenAI Realtime（有料・自然な声・速い返事）も選べます。</p>
             </div>
-            <p class="muted engine-note">本番：OpenAI Realtime。最速・有料で、自分のパソコンでサーバーを動かすときだけ使えます。<br>無料：ブラウザの音声機能と、あなた自身の Gemini キーで動きます。</p>
-            <div id="freeSettings" class="free-settings" hidden>
+            <div id="freeSettings" class="free-settings">
               <div class="row key-row">
                 <input id="geminiKey" type="password" placeholder="Gemini API キー（AIza…）" autocomplete="off" aria-label="Gemini API キー" />
                 <input id="geminiModel" class="model" placeholder="gemini-3.8-flash" aria-label="モデル" />
@@ -106,7 +108,7 @@
         <h2>プライバシー</h2>
         <p>このサイトにはサーバーがなく、運営者があなたの声や回答を受け取ることはありません。
         無料エンジンでは、声はブラウザの音声認識（Chrome では Google）で文字になり、深掘りの質問と採点のためにその文字があなたの Gemini キーで Google に送られます。
-        本番エンジンでは OpenAI に送られます。キーと結果の履歴はこのブラウザの中にだけ保存されます。</p>
+        キーと結果の履歴はこのブラウザの中にだけ保存されます。</p>
         <button id="forgetBtn" class="btn btn-danger btn-small">キーと履歴をこのブラウザから消す</button>
       </footer>
     </div>

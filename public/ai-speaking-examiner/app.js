@@ -587,6 +587,11 @@ $("copyPromptBtn").onclick = async () => {
 };
 
 fetch("api/config").then((r) => r.json()).then((c) => {
+  // 自分のパソコンでサーバーを動かしているときだけ、有料の OpenAI エンジンも選べる
+  $("engineChoice").hidden = false;
+  $("engineLegend").firstChild.textContent = "エンジン";
+  if (localStorage.getItem("engine") === "realtime") document.querySelector("input[name=engine][value=realtime]").checked = true;
+  syncEngine();
   if (!c.hasKey) { $("configWarn").hidden = false; $("configWarn").textContent = "⚠ OPENAI_API_KEY が未設定です（本番エンジンには必要。無料エンジンは不要）。"; }
   $("scoringInfo").textContent = `自動採点（本番エンジン）: ${c.scoring}`;
 }).catch(() => { // サーバーなし（静的公開）なら無料エンジンだけ
@@ -607,7 +612,6 @@ $("forgetBtn").onclick = () => {
 if (window.top !== window.self) document.body.innerHTML = "<p style='padding:24px'>このページは直接開いてください。</p>";
 $("geminiModel").value = localStorage.getItem("geminiModel") || "";
 if (localStorage.getItem("look") === "orb") document.querySelector("input[name=look][value=orb]").checked = true;
-if (localStorage.getItem("engine") === "free") document.querySelector("input[name=engine][value=free]").checked = true;
 syncEngine();
 S = freshState();
 renderExamOptions();
