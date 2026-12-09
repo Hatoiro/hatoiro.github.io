@@ -130,6 +130,45 @@ export const workPages: WorkPage[] = [
     ],
   },
   {
+    slug: 'speaking-examiner',
+    title: 'AI Speaking Examiner',
+    kind: 'Web app',
+    year: '2026',
+    lead: 'A mock speaking test for IELTS, Eiken and TOEFL. You sit the real format with an AI examiner, using nothing but your voice.',
+    images: 'speaking-examiner',
+    facts: [
+      { k: 'Type', v: 'Web app (beta, nothing to install)' },
+      { k: 'Released', v: 'December 2026' },
+      { k: 'Runs on', v: 'A browser — Chrome or Edge recommended; works on iPhone too' },
+      { k: 'Built with', v: 'The browser’s own speech recognition and voices; Gemini (with your own key) for follow-up questions and scoring. No server' },
+    ],
+    sections: [
+      {
+        h: 'The idea',
+        p: 'Speaking is the hardest part of an English test to practise alone. This lets you go through the whole test exactly as it runs on the day: pick an exam, press start, and just talk.',
+      },
+      {
+        h: 'What it does',
+        items: [
+          'Choose IELTS (Parts 1–3, about 11–14 minutes), the Eiken Grade 2 or Pre-1 interview, or TOEFL iBT in its 2026 format.',
+          'Set questions follow the script; only the follow-ups that react to your answers are written by the AI. Preparation and speaking times are timed as in the real test.',
+          'At the end, you are scored against each exam’s own criteria.',
+          'In “Exam” mode the examiner stays neutral, as real ones do; “Practice” adds natural reactions. The examiner appears as a face or as a ring of light.',
+        ],
+      },
+      {
+        h: 'Decisions',
+        items: [
+          'There is no server, so I never receive your voice or your answers. Your key and your score history stay in your own browser.',
+          'To keep it free, you bring your own Gemini key. A faster mode on OpenAI Realtime is paid and only works when you run the server on your own computer.',
+          'Captions are off by default, because the real tests do not show them.',
+          'JARVIS has a practice mode built on the same test scripts, and both run the test the same way.',
+        ],
+      },
+    ],
+    links: [{ label: 'Take a mock test', url: 'https://hatoiro.github.io/ai-speaking-examiner/' }],
+  },
+  {
     slug: 'jarvis',
     title: 'JARVIS',
     kind: 'Local AI',
