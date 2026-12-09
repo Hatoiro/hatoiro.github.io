@@ -3,7 +3,7 @@
 import { EXAMS, buildPaper } from "./exams/index.js";
 import { buildChatPrompt } from "./scoring-prompt.js";
 import { createFace } from "./examiner-face.js";
-import { BrowserIO, FreeSession, LANG, freeModeSupported, scoreWithGemini } from "./free-engine.js";
+import { BrowserIO, FreeSession, LANG, freeModeSupported, scoreWithGemini, unlockSpeech, IS_IOS } from "./free-engine.js";
 
 const $ = (id) => document.getElementById(id);
 // ?speed=20 shortens every timer (for automated tests only).
@@ -483,6 +483,8 @@ function finishTest() {
 }
 
 async function start() {
+  // iPhone の Safari は、押したその場で読み上げを一度動かさないと声が出ない（await より前に呼ぶ）
+  if (document.querySelector("input[name=engine]:checked").value === "free") unlockSpeech();
   S = freshState();
   S.mode = document.querySelector("input[name=mode]:checked").value;
   S.exam = EXAMS.find((e) => e.id === document.querySelector("input[name=exam]:checked").value);
@@ -531,7 +533,10 @@ function freeWarn(msg) { $("freeWarn").hidden = false; $("freeWarn").textContent
 async function startFree() {
   try { // マイクの許可と、口の動き（輪）の表示用
     S.micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    attachAnalyser("me", S.micStream);
+    // iPhone では、マイクを開いたままだと音声が「通話モード」になり、読み上げが聞こえない（とても小さい）。
+    // 許可だけもらってすぐ閉じる（聞き取りはブラウザの音声認識が自分でマイクを使う）。
+    if (IS_IOS) { S.micStream.getTracks().forEach((t) => t.stop()); S.micStream = null; }
+    else attachAnalyser("me", S.micStream);
   } catch {
     setStatus("マイクが使えません。ブラウザの設定でマイクを許可してください。");
     return;

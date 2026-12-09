@@ -43,6 +43,21 @@ export async function scoreWithGemini(body, key, model) {
 }
 
 // ---------- Browser voice I/O ----------
+export const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+// iPhone / iPad の Safari は、ボタンを押したその場（await より前）で一度 speak() しないと、
+// あとから読み上げても音が出ない。開始ボタンの処理の最初で呼ぶ。
+export function unlockSpeech() {
+  if (!("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(" ");
+    u.volume = 0;
+    speechSynthesis.speak(u);
+    speechSynthesis.getVoices(); // 声の一覧を先に読み込ませる（iOS は非同期）
+  } catch {}
+}
+if ("speechSynthesis" in window) { speechSynthesis.getVoices(); speechSynthesis.addEventListener?.("voiceschanged", () => {}); }
 export class BrowserIO {
   constructor({ lang = "en-GB", key, model, onStatus = () => {}, onInterim = () => {}, onTimer = () => {}, onSpeaking = () => {} }) {
     Object.assign(this, { lang, key, model, onStatus, onInterim, onTimer, onSpeaking });
@@ -59,6 +74,9 @@ export class BrowserIO {
 
   async speak(text) {
     if (this.aborted) return;
+    // 聞き取りが残っていると iOS では読み上げの音が出ないので、確実に止める
+    try { this.rec?.abort(); } catch {}
+    this.rec = null;
     this.onSpeaking(true);
     // Chrome cuts long utterances, so speak sentence by sentence.
     const parts = String(text).match(/[^.?!]+[.?!]*\s*/g) || [text];
@@ -71,6 +89,7 @@ export class BrowserIO {
         if (v) u.voice = v;
         u.rate = 0.95;
         u.onend = resolve; u.onerror = resolve;
+        if (speechSynthesis.paused) speechSynthesis.resume(); // iOS で止まったままになることがある
         speechSynthesis.speak(u);
         setTimeout(resolve, (2000 + p.length * 120) / SPEED); // safety net
       });
@@ -107,7 +126,7 @@ export class BrowserIO {
       const finish = () => {
         done = true;
         clearInterval(iv);
-        try { this.rec?.stop(); } catch {}
+        try { this.rec?.abort(); } catch {}
         const text = (finals.join(" ") + " " + interim).replace(/\s+/g, " ").trim();
         this.onInterim("");
         resolve({ text, sec: first ? (last - first) / 1000 + 0.5 : 0, total: (Date.now() - t0) / 1000 });
