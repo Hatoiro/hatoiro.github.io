@@ -89,6 +89,7 @@ export const issues: Issue[] = [
       { m: '11–', tag: 'Writing', title: 'note「レポート深掘りシリーズ」再開', href: '/reading-room/', body: '1年4か月ぶりに再開。#4 ドラギ・レポート（EU）、#5 Safaricom の決算（ケニアの電子決済）、#6 番外編「文化」と「権利」の物差し、#7 バフェットの株主への手紙。' },
       { m: '12', tag: 'Work', title: 'Lecture Tracker 公開（翻訳版β）', href: 'https://hatoiro.github.io/lecture-tracker/', body: '講義の音声を聞いて、先生がいま話しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、誰でもそのまま使える。留学生向けに、英訳と対訳の用語集を添える翻訳版（β）も試験公開。' },
       { m: '12', tag: 'Work', title: 'Movie Dictation 公開', href: 'https://chromewebstore.google.com/detail/dhkoeeomdpfeflphckminkpianknockl', body: '動画の英語字幕で穴埋めディクテーションができる Chrome 拡張を、Chrome ウェブストアで公開。' },
+      { m: '12', tag: 'Work', title: 'AI Speaking Examiner 公開（β）', href: 'https://hatoiro.github.io/ai-speaking-examiner/', body: 'IELTS・英検・TOEFL のスピーキングを、本番と同じ形式で AI の採点官と練習できる模擬試験。' },
     ],
   },
 ];

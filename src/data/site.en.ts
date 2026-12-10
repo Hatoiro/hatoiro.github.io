@@ -68,6 +68,7 @@ export const issues: Issue[] = [
       { m: '11–', tag: 'Writing', title: 'Restarted the “Report Deep Dive” series', href: '/reading-room/', body: 'Back after a year and four months. #4 the Draghi report (EU), #5 Safaricom’s results (mobile money in Kenya), #6 special: the yardsticks of “culture” and “rights”, #7 Buffett’s shareholder letters.' },
       { m: '12', tag: 'Work', title: 'Launched Lecture Tracker (with a translation beta)', href: 'https://hatoiro.github.io/lecture-tracker/', body: 'An app that listens to a lecture and follows the slide the teacher is on. Transcription runs in the browser, and anyone can use it as is. A beta for international students adds translations and a bilingual glossary.' },
       { m: '12', tag: 'Work', title: 'Launched Movie Dictation', href: 'https://chromewebstore.google.com/detail/dhkoeeomdpfeflphckminkpianknockl', body: 'A Chrome extension for fill-in-the-blank dictation with English subtitles, now on the Chrome Web Store.' },
+      { m: '12', tag: 'Work', title: 'Launched AI Speaking Examiner (beta)', href: 'https://hatoiro.github.io/ai-speaking-examiner/', body: 'A mock speaking test for IELTS, Eiken and TOEFL — the real format, with an AI examiner.' },
     ],
   },
 ];
