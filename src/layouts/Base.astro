@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
 import { draft, profile, goatcounter } from '../data/site';
 import { content } from '../data/content';
@@ -57,10 +58,7 @@ const siteLd = Astro.url.pathname === '/' ? JSON.stringify({
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Noto+Sans:wght@400;500;700;900&family=Murecho:wght@400;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  {goatcounter && !draft && <script is:inline async data-goatcounter={`https://${goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
+  {goatcounter && !draft && <script is:inline async data-goatcounter={`https://${goatcounter}.goatcounter.com/count`} src="/vendor/goatcounter-count.js"></script>}
   <slot name="head" />
 </head>
 <body class={bodyClass}>

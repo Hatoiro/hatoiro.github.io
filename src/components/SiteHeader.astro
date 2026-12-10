@@ -19,6 +19,7 @@ const nav = [
 const here = pathIn('ja', Astro.url.pathname);
 const isCurrent = (page?: string) => !!page && here.startsWith(page);
 ---
+<a class="skip" href="#main">{T.skip}</a>
 <header class="site-header">
   <div class="wrap bar" data-nosnippet>
     <a href={localize(lang, '/')} class="mark"><span class="ja">石黒晴翔</span><span class="en">Haruto Ishiguro</span></a>
@@ -71,6 +72,9 @@ const isCurrent = (page?: string) => !!page && here.startsWith(page);
 </script>
 
 <style>
+  /* キーボードで最初に Tab を押すと出る「本文へ」 */
+  .skip { position: fixed; top: 8px; left: 8px; z-index: 60; padding: 10px 16px; background: var(--ink); color: var(--ivory); font: 400 13px var(--f-mono); text-decoration: none; transform: translateY(-160%); transition: transform 0.2s ease; }
+  .skip:focus { transform: none; }
   .site-header { position: sticky; top: 0; z-index: 20; background: rgba(243, 239, 230, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--ink); transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.35s ease; view-transition-name: site-header; }
   .site-header.on-cover { background: var(--cover-tone, #26221E); color: #F3EFE6; border-bottom-color: transparent; }
   .site-header.on-cover a:hover { color: #FF6A4D; }

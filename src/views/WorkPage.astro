@@ -23,7 +23,7 @@ const ext = (u: string) => !u.startsWith('/');
 ---
 <Base title={`${w.title} — Lab room`} description={w.lead}>
   <SiteHeader />
-  <main class="wp">
+  <main id="main" class="wp">
     <header class="wrap top">
       <p class="kicker"><a href={L('/#lab')}>Lab room</a> · {w.kind} · {w.year}</p>
       <h1 class="title">{w.title}</h1>

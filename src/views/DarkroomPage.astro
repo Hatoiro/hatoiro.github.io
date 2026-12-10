@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import NextRoom from '../components/NextRoom.astro';
 import Darkroom from '../components/Darkroom.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { content } from '../data/content';
@@ -13,7 +14,7 @@ const { instagram } = content(lang);
 ---
 <Base title="Darkroom" description={T.darkroomDesc}>
   <SiteHeader />
-  <main class="dark page">
+  <main id="main" class="dark page">
     <div class="wrap">
       <p class="kicker">▸ Darkroom — Photographs</p>
       <h1 class="sec-title">Dark<span class="thin">room</span></h1>
@@ -22,6 +23,7 @@ const { instagram } = content(lang);
       {instagram.url && <p class="ig"><a class="btn solid" href={instagram.url}>Instagram @{instagram.handle}</a></p>}
     </div>
   </main>
+  <NextRoom to="map" dark />
   <SiteFooter />
   <Lightbox />
 </Base>

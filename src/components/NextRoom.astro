@@ -1,0 +1,31 @@
+---
+// ページのいちばん下の「次の部屋へ」。家の中を一部屋ずつ歩いていくように、部屋のページどうしをつなぐ
+import { langOf, t, localize } from '../i18n';
+const rooms = {
+  darkroom: { href: '/darkroom/', a: 'Dark', b: 'room' },
+  map: { href: '/#map', a: 'Map ', b: 'room' },
+  archive: { href: '/#archive', a: 'Archive ', b: 'room' },
+  room: { href: '/room/', a: 'My ', b: 'room' },
+} as const;
+const { to, dark = false } = Astro.props as { to: keyof typeof rooms; dark?: boolean };
+const lang = langOf(Astro.url);
+const T = t(lang);
+const r = rooms[to];
+---
+<nav class={`next-room${dark ? ' on-dark' : ''}`} aria-label={T.nextRoom}>
+  <a class="wrap" href={localize(lang, r.href)}>
+    <span class="k">{T.nextRoom} →</span>
+    <span class="n">{r.a}<em>{r.b}</em></span>
+  </a>
+</nav>
+
+<style>
+  .next-room { border-top: 1px solid var(--ink); }
+  .next-room.on-dark { border-top-color: rgba(243, 239, 230, 0.3); background: var(--ink); color: var(--ivory); }
+  .next-room a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-block: clamp(36px, 6vw, 64px); text-decoration: none; }
+  .k { font: 400 12px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+  .on-dark .k { color: var(--red-on-dark); }
+  .n { font: 400 clamp(48px, 8vw, 104px)/0.9 var(--f-serif); letter-spacing: -0.02em; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .n em { font-style: italic; }
+  .next-room a:hover .n, .next-room a:focus-visible .n { transform: translateX(-12px); }
+</style>

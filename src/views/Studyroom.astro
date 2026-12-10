@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import NextRoom from '../components/NextRoom.astro';
 import { content } from '../data/content';
 import { langOf, t, localize } from '../i18n';
 import episodes from '../data/episodes.json';
@@ -15,9 +16,9 @@ const fmt = (d?: string) => (d ? d.slice(0, 10).replaceAll('-', '.') : '');
 ---
 <Base title="noisy studyroom" description={`${podcast.name} — ${podcast.tagline}${podcast.about}`}>
   <SiteHeader />
-  <main class="wrap page">
+  <main id="main" class="wrap page">
     <p class="kicker">● Studyroom — Podcast</p>
-    <h1 class="sec-title">noisy<span class="thin">studyroom</span></h1>
+    <h1 class="sec-title long">noisy<span class="thin">studyroom</span></h1>
     <p class="lede">{podcast.about}</p>
     <p class="btns">
       <a class="btn solid" href={podcast.youtube}>{T.ytChannel}</a>
@@ -38,6 +39,7 @@ const fmt = (d?: string) => (d ? d.slice(0, 10).replaceAll('-', '.') : '');
       </ol>
     )}
   </main>
+  <NextRoom to="darkroom" />
   <SiteFooter />
 </Base>
 <style>

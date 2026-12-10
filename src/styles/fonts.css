@@ -1,0 +1,14 @@
+/* フォントはサイトの中から配る（Google Fonts を使わない：閲覧者の情報を外に送らず、表示も速い）
+   文字の範囲ごとに細かく分かれているので、ページで使う文字の分だけ読み込まれる */
+@import '@fontsource/anton/400.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/noto-sans/400.css';
+@import '@fontsource/noto-sans/500.css';
+@import '@fontsource/noto-sans/700.css';
+@import '@fontsource/noto-sans/900.css';
+@import '@fontsource/murecho/400.css';
+@import '@fontsource/murecho/700.css';
+@import '@fontsource/murecho/900.css';
+@import '@fontsource/dm-mono/400.css';
+@import '@fontsource/dm-mono/500.css';

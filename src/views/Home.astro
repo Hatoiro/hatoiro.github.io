@@ -4,7 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Darkroom from '../components/Darkroom.astro';
 import ReadingList from '../components/ReadingList.astro';
-import { readingFor, articles } from '../data/reading';
+import { readingFor, articles, inLang } from '../data/reading';
 import { content } from '../data/content';
 import { langOf, t, localize } from '../i18n';
 import Lightbox from '../components/Lightbox.astro';
@@ -34,14 +34,47 @@ const trips = [...mapRolls.filter((r) => r.year), ...mapRolls.filter((r) => !r.y
   return { id: r.id, name: j.title ?? r.label, period: j.period ?? (r.period || r.note || ''), place: j.place ?? '', img: r.frames[0].full, count: r.frames.length, learnings: (j.learnings ?? []).reduce((n, g) => n + g.items.length, 0) };
 });
 const MAP_FIRST = 4; // トップで最初に見せる数。残りは「もっと見る」で開く
-const pins = trips.filter((t) => places[t.id]).map((t) => ({ ...t, ...mapPos(places[t.id].at), side: places[t.id].side ?? 'r' }));
+const pins = trips.filter((t) => places[t.id]).map((t) => ({ ...t, ...mapPos(places[t.id].at), side: places[t.id].side ?? 'r', dy: places[t.id].dy ?? 0, home: !!places[t.id].home }));
+// 起点（東京）から各地への線。地図の画像と同じ 1000×470 の座標で、北へふくらむ弧にする
+const MAP_W = 1000, MAP_H = 470;
+const origin = pins.find((p) => p.home);
+const arcs = origin ? pins.filter((p) => !p.home).map((p) => {
+  const x1 = origin.x * MAP_W / 100, y1 = origin.y * MAP_H / 100, x2 = p.x * MAP_W / 100, y2 = p.y * MAP_H / 100;
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - len * 0.22;
+  return { id: p.id, d: `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}` };
+}) : [];
 const shownWorks = [featuredWork, ...works].filter((w) => (w.kind === 'Video' ? !!ytId(w.youtube) : true));
 const LAB_FIRST = 6, LAB_FIRST_MOBILE = 4; // Lab room で最初に見せる数（PC / スマホ）
+
+// 表紙の目次から、それぞれの部屋へ
+const lineTo: Record<string, string> = { Podcast: '/#studyroom', Photographs: '/darkroom/', Journeys: '/#map', Works: '/#lab' };
+
+// 出発案内板（Departures）：各部屋のいちばん新しい更新。ビルドのたびに自動で入れ替わる
+type Row = { d: string; room: string; href: string; t: string; ext: boolean };
+const art = articles[0] ? inLang(articles[0], lang) : undefined;
+const curIssue = issues.find((i) => i.id === currentIssue);
+const lastWork = [...(curIssue?.entries ?? [])].reverse().find((e) => e.tag === 'Work' && e.href);
+const tripKey = (t: (typeof trips)[number]) => (t.period.match(/\d{4}\.\d{2}/) ?? [''])[0];
+const lastTrip = [...trips].filter(tripKey).sort((a, b) => tripKey(b).localeCompare(tripKey(a)))[0];
+const board = ([
+  latest && { d: fmt(latest.published), room: 'Studyroom', href: latest.url, t: latest.title, ext: true },
+  art && { d: fmt(art.published), room: 'Reading room', href: art.url, t: art.no ? `#${art.no} ${art.topic}` : art.title, ext: true },
+  lastWork && { d: `${currentIssue}.${lastWork.m.slice(0, 2)}`, room: 'Lab room', href: lastWork.href!.startsWith('/') ? L(lastWork.href!) : lastWork.href!, t: lastWork.title, ext: !lastWork.href!.startsWith('/') },
+  lastTrip && { d: tripKey(lastTrip), room: 'Darkroom', href: L(`/darkroom/${lastTrip.id}/`), t: lastTrip.name, ext: false },
+].filter(Boolean) as Row[]).sort((a, b) => b.d.localeCompare(a.d));
+// 3週間以内（月だけの日付は同じ月）なら NEW
+const now = new Date();
+const isNew = (d: string) => {
+  const [y, m, day] = d.split('.').map(Number);
+  if (!day) return y === now.getFullYear() && m === now.getMonth() + 1;
+  return (now.getTime() - new Date(y, m - 1, day).getTime()) / 864e5 <= 21;
+};
 const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d: ((i * 0.07) % 1.3).toFixed(2) }));
 ---
 <Base>
   <SiteHeader />
-  <main>
+  <main id="main">
     <!-- ===== Cover: each year is an issue. Full screen at first, pulls back into a card on scroll ===== -->
     <section class="cover-stage" aria-label={T.coverLabel} data-cover-stage data-nosnippet>
       <div class="cover-clip dark">
@@ -52,7 +85,10 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
               <div class="cover-top"><span>The Haruto Ishiguro Archive</span><span>{iss.kicker}</span></div>
               <h1 class="masthead">Haruto<br />Ishiguro<span class="masthead-ja">{profile.nameJa}<span>{profile.nameKana}</span></span></h1>
               <ol class="lines">
-                {iss.lines.map((l) => <li><span class="k">{l.k}</span><span class="v">{l.v}</span></li>)}
+                {iss.lines.map((l) => {
+                  const to = iss.id === currentIssue ? lineTo[l.k] : undefined;
+                  return <li>{to ? <a href={L(to)}><span class="k">{l.k}</span><span class="v">{l.v}</span></a> : <><span class="k">{l.k}</span><span class="v">{l.v}</span></>}</li>;
+                })}
               </ol>
             </div>
             <p class="big-year" aria-hidden="true">{iss.big}</p>
@@ -66,6 +102,28 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
         </div>
       </div>
     </section>
+
+    <!-- ===== Departures：いちばん新しい更新を、空港の出発案内板のように ===== -->
+    {board.length > 0 && (
+      <section class="board dark" aria-label={T.boardLabel} data-nosnippet>
+        <div class="wrap">
+          <p class="board-head"><span>Departures</span><span>{T.boardSub}</span></p>
+          <ol class="board-rows" data-board>
+            {board.map((r) => (
+              <li>
+                <a href={r.href}>
+                  <span class="b-d">{r.d}</span>
+                  <span class="b-room">{r.room}</span>
+                  <span class="b-t" data-flap>{r.t}</span>
+                  <span class="b-st">{isNew(r.d) && <em>New</em>}</span>
+                  <span class="b-go" aria-hidden="true">{r.ext ? '↗' : '→'}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )}
 
     <!-- ===== Podcast ===== -->
     <section id="studyroom" class="wrap band" data-nosnippet>
@@ -141,19 +199,25 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
           <p class="lede">{hub.mapLede}</p>
         </div>
         {pins.length > 0 && (
-          <div class="world">
-            <img src="/map/world.svg" alt="" width="1000" height="470" loading="lazy" decoding="async" />
-            {pins.map((p) => (
-              <a class={`pin ${p.side}`} href={L(`/darkroom/${p.id}/`)} style={`left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%`} aria-label={p.name}>
-                <span class="dot"></span><span class="lbl">{p.name}</span>
-              </a>
-            ))}
+          <div class="world" data-world>
+            <div class="world-in">
+              <img src="/map/world.svg" alt="" width={MAP_W} height={MAP_H} loading="lazy" decoding="async" />
+              <svg class="arcs" viewBox={`0 0 ${MAP_W} ${MAP_H}`} aria-hidden="true" focusable="false">
+                {arcs.map((a, i) => <path d={a.d} pathLength="1" data-trip={a.id} style={`--i:${i}`} />)}
+              </svg>
+              {pins.map((p) => (
+                <a class={`pin ${p.side}${p.home ? ' home' : ''}`} href={L(`/darkroom/${p.id}/`)} data-trip={p.id} style={`left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%;--dy:${p.dy}px`} aria-label={p.name}>
+                  <span class="dot"></span><span class="lbl">{p.name}</span>
+                </a>
+              ))}
+            </div>
+            <p class="world-hint" aria-hidden="true">{T.mapHint}</p>
           </div>
         )}
         <ul class="trips" id="trips">
           {trips.map((t, i) => (
             <li class={i >= MAP_FIRST ? 'more' : ''}>
-              <a href={L(`/darkroom/${t.id}/`)}>
+              <a href={L(`/darkroom/${t.id}/`)} data-trip={t.id}>
                 <span class="trip-img"><img src={t.img} alt="" loading="lazy" /></span>
                 <span class="trip-name">{t.name}</span>
                 <span class="trip-meta">{[t.period, t.place].filter(Boolean).join(' · ')}</span>
@@ -316,6 +380,60 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
 </Base>
 
 <script>
+  // 出発案内板：画面に入ったら、文字がパタパタとめくれて止まる（一度だけ。動きを減らす設定ではしない）
+  const boardEl = document.querySelector<HTMLElement>('[data-board]');
+  if (boardEl && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#アイウエオカキクケコサシスセソタチツテト';
+    const cells = [...boardEl.querySelectorAll<HTMLElement>('[data-flap]')];
+    const flip = (el: HTMLElement, delay: number) => {
+      const final = el.textContent ?? '';
+      el.setAttribute('aria-label', final);
+      const chars = [...final];
+      const start = performance.now() + delay;
+      const step = (now: number) => {
+        const t = now - start;
+        if (t < 0) { requestAnimationFrame(step); return; }
+        let done = true;
+        el.textContent = chars.map((c, i) => {
+          if (c === ' ' || t > 260 + i * 22) return c;
+          done = false;
+          return POOL[(Math.random() * POOL.length) | 0];
+        }).join('');
+        if (!done) requestAnimationFrame(step); else el.removeAttribute('aria-label');
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      cells.forEach((el, i) => flip(el, i * 140));
+    }, { threshold: 0.4 });
+    io.observe(boardEl);
+  }
+
+  // Map room：画面に入ったら東京からの線を描く／ピンと旅のカードを連動させる／スマホで地図を動かしたらヒントを消す
+  const world = document.querySelector<HTMLElement>('[data-world]');
+  if (world) {
+    if ('IntersectionObserver' in window) {
+      world.classList.add('wait');
+      const io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { world.classList.replace('wait', 'draw'); io.disconnect(); }
+      }, { threshold: 0.35 });
+      io.observe(world);
+    }
+    const mark = (id: string | undefined, on: boolean) => {
+      if (!id) return;
+      document.querySelectorAll(`[data-trip="${CSS.escape(id)}"]`).forEach((el) => el.classList.toggle('on', on));
+    };
+    document.querySelectorAll<HTMLElement>('.pin[data-trip], .trips a[data-trip]').forEach((el) => {
+      el.addEventListener('pointerenter', () => mark(el.dataset.trip, true));
+      el.addEventListener('pointerleave', () => mark(el.dataset.trip, false));
+      el.addEventListener('focus', () => mark(el.dataset.trip, true));
+      el.addEventListener('blur', () => mark(el.dataset.trip, false));
+    });
+    world.addEventListener('scroll', () => world.classList.add('moved'), { passive: true, once: true });
+  }
+
   document.querySelectorAll<HTMLButtonElement>('.more-btn').forEach((b) => {
     const list = document.getElementById(b.getAttribute('aria-controls') ?? '');
     b.addEventListener('click', () => {
@@ -372,7 +490,10 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
   .masthead-ja { display: flex; align-items: baseline; gap: 14px; margin-top: 18px; font: 700 clamp(18px, 1.6vw, 22px)/1 var(--font); letter-spacing: 0.16em; text-transform: none; }
   .masthead-ja span { font: 400 12px var(--f-mono); letter-spacing: 0.24em; opacity: 0.8; }
   .lines { list-style: none; margin: auto 0 0; padding: 24px 0 0; max-width: 600px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px 32px; }
-  .lines li { display: flex; flex-direction: column; gap: 2px; }
+  .lines li, .lines li > a { display: flex; flex-direction: column; gap: 2px; }
+  .lines li > a { text-decoration: none; }
+  .lines li > a .v { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s ease; }
+  .lines li > a:hover .v, .lines li > a:focus-visible .v { background-size: 100% 1px; }
   .lines .k { font: 400 11px var(--f-mono); color: var(--red-on-dark); letter-spacing: 0.14em; text-transform: uppercase; }
   .lines .v { font: 400 clamp(18px, 1.7vw, 24px)/1.2 var(--f-serif); text-wrap: pretty; }
   .big-year { position: absolute; right: calc(var(--side) + 8px); bottom: -0.1em; margin: 0; font: 400 clamp(140px, 18vw, 260px)/1 var(--f-display); color: transparent; -webkit-text-stroke: 2px rgba(243, 239, 230, 0.85); pointer-events: none; }
@@ -386,7 +507,6 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
   .band { padding-block: clamp(72px, 10vw, 120px); }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; }
   .lede { margin: 0; max-width: 380px; font-size: 16px; }
-  .sec-title.long { font-size: min(clamp(56px, 9vw, 120px), 11.4vw); }
   .pod { display: flex; flex-wrap: wrap; gap: 32px; }
   .pod-thumb { flex: 999 1 600px; position: relative; aspect-ratio: 16 / 9; background: #1C1A18; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .pod-thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -438,19 +558,66 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
     .trips { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
     .trip-name { font-size: 28px; }
     .trip-meta { font-size: 11px; line-height: 1.5; }
-    .trip-tags { font-size: 10px; gap: 6px; }
+    .trip-tags { font-size: 11px; gap: 6px; }
     .trip-tags span { padding: 2px 6px; }
   }
 
-  /* 旅の地図：地図は別ファイルの画像（軽い）。ピンだけ HTML で重ねる */
+  /* 出発案内板：表紙の続きの暗い帯。等幅の文字で、行ごとに区切る */
+  .board { background: var(--ink); color: var(--ivory); padding-block: 28px 36px; }
+  .board-head { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 10px; font: 400 11px var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 230, 0.6); }
+  .board-head span:first-child { color: var(--red-on-dark); }
+  .board-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(243, 239, 230, 0.35); }
+  .board-rows a { display: grid; grid-template-columns: 104px 136px 1fr auto 20px; align-items: baseline; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(243, 239, 230, 0.14); text-decoration: none; transition: background 0.2s ease; }
+  .board-rows a:hover, .board-rows a:focus-visible { background: rgba(243, 239, 230, 0.05); }
+  .b-d, .b-room, .b-st { font: 400 12px var(--f-mono); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+  .b-d { color: rgba(243, 239, 230, 0.65); }
+  .b-room { color: rgba(243, 239, 230, 0.88); }
+  .b-t { font-size: 16px; font-weight: var(--w-bold); line-height: 1.45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .b-st { color: rgba(243, 239, 230, 0.55); }
+  .b-st em { font-style: normal; color: var(--red-on-dark); }
+  .b-st em::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: 2px; animation: blink 1.6s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0.2; } }
+  .b-go { color: rgba(243, 239, 230, 0.6); transition: transform 0.2s ease, color 0.2s ease; }
+  .board-rows a:hover .b-go { transform: translateX(3px); color: var(--ivory); }
+  .board-rows a:hover .b-t { color: #fff; }
+  @media (max-width: 700px) {
+    .board-rows a { grid-template-columns: auto 1fr auto; gap: 4px 12px; padding: 12px 0; }
+    .b-d { grid-column: 1; grid-row: 1; }
+    .b-room { grid-column: 2; grid-row: 1; }
+    .b-st { grid-column: 3; grid-row: 1; justify-self: end; }
+    .b-t { grid-column: 1 / -1; grid-row: 2; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 15px; }
+    .b-go { display: none; }
+  }
+
+  /* 旅の地図：地図は別ファイルの画像（軽い）。線とピンだけ重ねる */
   .world { position: relative; margin: 0 0 48px; }
+  .world-in { position: relative; }
   .world img { width: 100%; height: auto; }
+  .arcs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .arcs path { fill: none; stroke: var(--red); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.32; stroke-dasharray: 1; stroke-dashoffset: 0; transition: opacity 0.25s ease, stroke-width 0.25s ease; }
+  .world.wait .arcs path { stroke-dashoffset: 1; }
+  .world.draw .arcs path { stroke-dashoffset: 0; animation: arc-draw 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) both; animation-delay: calc(var(--i) * 0.09s); }
+  @keyframes arc-draw { from { stroke-dashoffset: 1; } }
+  .arcs path.on { opacity: 0.9; stroke-width: 1.6; }
   .pin { position: absolute; display: flex; align-items: center; gap: 8px; transform: translate(-5px, -50%); text-decoration: none; font: 400 11px var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
   .pin.l { flex-direction: row-reverse; transform: translate(calc(-100% + 5px), -50%); }
+  .pin .lbl { position: relative; top: var(--dy, 0); padding: 2px 6px; background: rgba(243, 239, 230, 0.86); transition: color 0.2s ease, background 0.2s ease; }
   .pin .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(181, 52, 28, 0.16); transition: transform 0.2s ease, box-shadow 0.2s ease; }
-  .pin:hover .dot, .pin:focus-visible .dot { transform: scale(1.35); box-shadow: 0 0 0 7px rgba(181, 52, 28, 0.18); }
-  .pin .lbl { padding: 2px 6px; background: rgba(243, 239, 230, 0.86); }
-  @media (max-width: 700px) { .world { margin-bottom: 32px; } .pin .lbl { display: none; } .pin .dot { width: 8px; height: 8px; box-shadow: 0 0 0 3px rgba(181, 52, 28, 0.16); } .pin, .pin.l { transform: translate(-4px, -50%); padding: 6px 0; } }
+  .pin.home .dot { background: var(--ink); box-shadow: 0 0 0 4px rgba(17, 16, 16, 0.12); }
+  .pin:hover .dot, .pin:focus-visible .dot, .pin.on .dot { transform: scale(1.35); box-shadow: 0 0 0 7px rgba(181, 52, 28, 0.18); }
+  .pin:hover .lbl, .pin.on .lbl { background: var(--ink); color: var(--ivory); }
+  .trips a.on .trip-name { color: var(--red); }
+  .world-hint { display: none; }
+  /* スマホ：地図を大きくして横に動かせるように（ピンと名前が重ならない大きさ） */
+  @media (max-width: 700px) {
+    .world { margin: 0 calc(-1 * var(--pad)) 32px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .world::-webkit-scrollbar { display: none; }
+    .world-in { width: 840px; margin: 0 calc(var(--pad) + 56px) 0 var(--pad); }
+    .world::after { content: ''; display: block; width: var(--pad); height: 1px; }
+    .world-hint { display: block; position: sticky; left: var(--pad); width: max-content; margin: 10px var(--pad) 0; font: 400 11px var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); transition: opacity 0.4s ease; }
+    .world.moved .world-hint { opacity: 0; }
+    .pin { padding: 8px 0; }
+  }
   .reading { border-bottom: 1px solid var(--ink); }
   .ja-note { margin: 10px 0 0; font: 400 12px var(--f-mono); color: var(--muted); }
   .reading-more { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 0; }

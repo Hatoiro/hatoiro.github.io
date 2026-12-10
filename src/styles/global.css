@@ -54,6 +54,8 @@ button { font: inherit; color: inherit; }
 .dark .pill[aria-pressed="true"] { background: #EDE9DF; color: var(--ink); border-color: #EDE9DF; }
 
 .sec-title { margin: 12px 0 0; font: 400 clamp(56px, 9vw, 120px)/0.9 var(--f-serif); letter-spacing: -0.02em; }
+/* 長い一語の見出し（noisystudyroom）がスマホで画面からはみ出さないように */
+.sec-title.long { font-size: min(clamp(56px, 9vw, 120px), 11.4vw); }
 .sec-title .thin { font-style: italic; }
 
 /* ページの移動：前のページが消え、次のページが少し下から浮かぶ（対応ブラウザだけ。JS なし） */
@@ -67,4 +69,15 @@ button { font: inherit; color: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   @view-transition { navigation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* 印刷・PDF で保存するとき：メニューや飾りを外し、白い紙に黒い文字で（Front room は履歴書のように読める） */
+@media print {
+  @page { margin: 16mm; }
+  body { background: #fff; color: #000; }
+  .site-header, .skip, .site-footer, .next-room, .lb, button, video, .eq, .btn { display: none !important; }
+  .dark { background: #fff !important; color: #000 !important; }
+  a { color: inherit; text-decoration: none; }
+  * { animation: none !important; transition: none !important; box-shadow: none !important; }
+  li { break-inside: avoid; }
 }

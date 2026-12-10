@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import NextRoom from '../components/NextRoom.astro';
 import ReadingList from '../components/ReadingList.astro';
 import { readingFor, articles } from '../data/reading';
 import { langOf, t } from '../i18n';
@@ -11,7 +12,7 @@ const reading = readingFor(lang);
 ---
 <Base title="Reading room" description={`${reading.series} — ${reading.lede}`}>
   <SiteHeader />
-  <main class="wrap page">
+  <main id="main" class="wrap page">
     <p class="kicker">Reading room — {reading.series}</p>
     <h1 class="sec-title">Reading <span class="thin">room</span></h1>
     <p class="lede">{reading.lede}</p>
@@ -20,6 +21,7 @@ const reading = readingFor(lang);
     <ReadingList items={articles} />
     <p class="auto">{T.autoNotes}</p>
   </main>
+  <NextRoom to="archive" />
   <SiteFooter />
 </Base>
 <style>
