@@ -56,6 +56,7 @@ type Row = { d: string; room: string; code: string; href: string; t: string; ext
 const art = articles[0] ? inLang(articles[0], lang) : undefined;
 const curIssue = issues.find((i) => i.id === currentIssue);
 const lastWork = [...(curIssue?.entries ?? [])].reverse().find((e) => e.tag === 'Work' && e.href);
+const lastMedia = [...(curIssue?.entries ?? [])].reverse().find((e) => e.tag === 'Media');
 const tripKey = (t: (typeof trips)[number]) => (t.period.match(/\d{4}\.\d{2}/) ?? [''])[0];
 const lastTrip = [...trips].filter(tripKey).sort((a, b) => tripKey(b).localeCompare(tripKey(a)))[0];
 // ポッドキャストの題は「…【騒がしい自習室#20ゲスト】」の形なので、回の番号を前に出して【】を外す
@@ -68,6 +69,7 @@ const board = ([
   latest && { d: fmt(latest.published), room: 'Studyroom', code: 'STUDYROOM', href: latest.url, t: epTitle(latest.title), ext: true },
   art && { d: fmt(art.published), room: 'Reading room', code: 'READING', href: art.url, t: art.no ? `#${art.no} ${art.topic}` : art.title, ext: true },
   lastWork && { d: `${currentIssue}.${lastWork.m.slice(0, 2)}`, room: 'Lab room', code: 'LAB ROOM', href: lastWork.href!.startsWith('/') ? L(lastWork.href!) : lastWork.href!, t: lastWork.title, ext: !lastWork.href!.startsWith('/') },
+  lastMedia && { d: `${currentIssue}.${lastMedia.m.slice(0, 2)}`, room: 'Front room', code: 'MEDIA', href: L(lastMedia.href ?? '/front-room/#media'), t: lastMedia.short ?? lastMedia.title, ext: false },
   lastTrip && { d: tripKey(lastTrip), room: 'Darkroom', code: 'DARKROOM', href: L(`/darkroom/${lastTrip.id}/`), t: lastTrip.name, ext: false },
 ].filter(Boolean) as Row[]).sort((a, b) => b.d.localeCompare(a.d));
 // 3週間以内（月だけの日付は同じ月）なら NEW

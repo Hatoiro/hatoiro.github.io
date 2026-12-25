@@ -5,7 +5,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import NextRoom from '../components/NextRoom.astro';
 import { content } from '../data/content';
 import { langOf } from '../i18n';
-const { profile, experience, education, interests, socials } = content(langOf(Astro.url));
+const { profile, experience, education, interests, socials, media } = content(langOf(Astro.url));
 const linkedin = socials.find((s) => s.name === 'LinkedIn');
 ---
 <Base title="Front room" description={`${profile.nameEn} — ${profile.headline}`}>
@@ -29,6 +29,14 @@ const linkedin = socials.find((s) => s.name === 'LinkedIn');
         {education.map((x) => <li><span class="p">{x.period}</span><div><strong>{x.school}</strong>{x.detail && <span>{x.detail}</span>}</div></li>)}
       </ul>
     </section>
+    {media.length > 0 && (
+      <section id="media">
+        <h2>Media</h2>
+        <ul class="cv">
+          {media.map((x) => <li><span class="p">{x.date}</span><div><strong>{x.url ? <a href={x.url}>{x.title} ↗</a> : x.title}</strong><span>{x.outlet}</span><span class="sub">{x.body}</span></div></li>)}
+        </ul>
+      </section>
+    )}
     <section>
       <h2>Interests</h2>
       <ul class="cv">
@@ -47,7 +55,8 @@ const linkedin = socials.find((s) => s.name === 'LinkedIn');
   .name span { font: italic 400 clamp(28px, 4.5vw, 44px) var(--f-serif); letter-spacing: 0; }
   .headline { margin: 18px 0 0; font-weight: var(--w-bold); }
   .intro { max-width: 620px; margin: 24px 0 64px; }
-  section { margin-bottom: 56px; }
+  section { margin-bottom: 56px; scroll-margin-top: 96px; }
+  .cv .sub { line-height: 1.7; }
   h2 { margin: 0 0 8px; font: 400 12px var(--f-mono); color: var(--red); letter-spacing: 0.14em; text-transform: uppercase; }
   .cv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
   .cv li { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }

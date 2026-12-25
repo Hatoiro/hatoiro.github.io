@@ -44,7 +44,7 @@ export const podcast = {
 export const instagram = { handle: 'hato_iro', url: 'https://www.instagram.com/hato_iro/' };
 
 // ---------- 年譜：各年は雑誌の「号」 ----------
-export type Entry = { m: string; tag: 'Education' | 'Work' | 'Journey' | 'Podcast' | 'Photo' | 'Lab' | 'Writing'; title: string; body?: string; roll?: string; href?: string };   // roll = 旅のページ（photos/ のフォルダ名）へリンク、href = 外のページへリンク
+export type Entry = { m: string; tag: 'Education' | 'Work' | 'Journey' | 'Podcast' | 'Photo' | 'Lab' | 'Writing' | 'Media'; title: string; body?: string; roll?: string; href?: string; short?: string };   // short = トップの案内板に出す短い題、roll = 旅のページ（photos/ のフォルダ名）へリンク、href = 外のページへリンク
 export type Issue = { id: string; tab: string; big: string; kicker: string; theme: string; tone: string; lines: { k: string; v: string }[]; entries: Entry[] };
 
 export const issues: Issue[] = [
@@ -90,6 +90,7 @@ export const issues: Issue[] = [
       { m: '12', tag: 'Work', title: 'Lecture Tracker 公開（翻訳版β）', href: 'https://hatoiro.github.io/lecture-tracker/', body: '講義の音声を聞いて、先生がいま話しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、誰でもそのまま使える。留学生向けに、英訳と対訳の用語集を添える翻訳版（β）も試験公開。' },
       { m: '12', tag: 'Work', title: 'Movie Dictation 公開', href: 'https://chromewebstore.google.com/detail/dhkoeeomdpfeflphckminkpianknockl', body: '動画の英語字幕で穴埋めディクテーションができる Chrome 拡張を、Chrome ウェブストアで公開。' },
       { m: '12', tag: 'Work', title: 'AI Speaking Examiner 公開（β）', href: 'https://hatoiro.github.io/ai-speaking-examiner/', body: 'IELTS・英検・TOEFL のスピーキングを、本番と同じ形式で AI の採点官と練習できる模擬試験。' },
+      { m: '12', tag: 'Media', title: 'テレビ朝日「ワイド！スクランブル」に出演', short: 'TV出演 ワイド！スクランブル', body: '「今年を四字で表すと」という街頭インタビューで「毎日全力」と答え、ケニアのことも話した。', href: '/front-room/#media' },
     ],
   },
 ];
@@ -242,6 +243,12 @@ export const education = [
   { school: '開成高校 Kaisei High School', detail: '', period: '2022.04 — 2025.03' },
   { school: 'Choate Rosemary Hall', detail: 'Summer school, Economics', period: '2022.06 — 2022.08' },
 ];
+// ---------- メディア（Front room の Media 欄。新しいものを上に） ----------
+// 番組の映像や画面写真は載せない（放送局のものなので）。文字で紹介し、公式の公開ページがあれば url に
+export const media: { date: string; outlet: string; title: string; body: string; url?: string }[] = [
+  { date: '2026.12', outlet: 'テレビ朝日「ワイド！スクランブル」', title: '今年を四字で表すと「毎日全力」', body: '年末の街頭インタビューで、不安は消えないものだと思って1年間を毎日全力で過ごしたこと、経済の観点からケニアという国を見に行ったことを話しました。' },
+];
+
 export const interests = [
   { t: 'Podcast', s: 'noisystudyroom を友人と' },
   { t: 'Photography', s: 'Canon EOS R、Nikon F3、オールドレンズ' },

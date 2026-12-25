@@ -69,6 +69,7 @@ export const issues: Issue[] = [
       { m: '12', tag: 'Work', title: 'Launched Lecture Tracker (with a translation beta)', href: 'https://hatoiro.github.io/lecture-tracker/', body: 'An app that listens to a lecture and follows the slide the teacher is on. Transcription runs in the browser, and anyone can use it as is. A beta for international students adds translations and a bilingual glossary.' },
       { m: '12', tag: 'Work', title: 'Launched Movie Dictation', href: 'https://chromewebstore.google.com/detail/dhkoeeomdpfeflphckminkpianknockl', body: 'A Chrome extension for fill-in-the-blank dictation with English subtitles, now on the Chrome Web Store.' },
       { m: '12', tag: 'Work', title: 'Launched AI Speaking Examiner (beta)', href: 'https://hatoiro.github.io/ai-speaking-examiner/', body: 'A mock speaking test for IELTS, Eiken and TOEFL — the real format, with an AI examiner.' },
+      { m: '12', tag: 'Media', title: 'On TV Asahi’s “Wide! Scramble”', short: 'On TV: Wide! Scramble', body: 'Asked in a street interview to sum up my year in four kanji, I chose 毎日全力 — all in, every day — and talked about Kenya.', href: '/front-room/#media' },
     ],
   },
 ];
@@ -201,6 +202,10 @@ export const education = [
   { school: 'Kaisei High School', detail: '', period: '2022.04 — 2025.03' },
   { school: 'Choate Rosemary Hall', detail: 'Summer School, Economics', period: '2022.06 — 2022.08' },
 ];
+export const media: { date: string; outlet: string; title: string; body: string; url?: string }[] = [
+  { date: 'Dec 2026', outlet: 'TV Asahi, “Wide! Scramble”', title: 'My year in four kanji: 毎日全力 — all in, every day', body: 'In a year-end street interview, I talked about accepting that worry never quite goes away, and so giving every day everything I had — and about going to Kenya to see the country from an economic point of view.' },
+];
+
 export const interests = [
   { t: 'Podcast', s: 'noisystudyroom, with friends' },
   { t: 'Photography', s: 'Canon EOS R, Nikon F3, old lenses' },
