@@ -90,7 +90,7 @@ export const issues: Issue[] = [
       { m: '12', tag: 'Work', title: 'Lecture Tracker 公開（翻訳版β）', href: 'https://hatoiro.github.io/lecture-tracker/', body: '講義の音声を聞いて、先生がいま話しているスライドを追いかけるアプリ。文字起こしはブラウザの中で動き、誰でもそのまま使える。留学生向けに、英訳と対訳の用語集を添える翻訳版（β）も試験公開。' },
       { m: '12', tag: 'Work', title: 'Movie Dictation 公開', href: 'https://chromewebstore.google.com/detail/dhkoeeomdpfeflphckminkpianknockl', body: '動画の英語字幕で穴埋めディクテーションができる Chrome 拡張を、Chrome ウェブストアで公開。' },
       { m: '12', tag: 'Work', title: 'AI Speaking Examiner 公開（β）', href: 'https://hatoiro.github.io/ai-speaking-examiner/', body: 'IELTS・英検・TOEFL のスピーキングを、本番と同じ形式で AI の採点官と練習できる模擬試験。' },
-      { m: '12', tag: 'Media', title: 'テレビ朝日「ワイド！スクランブル」に出演', short: 'TV出演 ワイド！スクランブル', body: '「今年を四字で表すと」という街頭インタビューで「毎日全力」と答え、ケニアのことも話した。', href: '/front-room/#media' },
+      { m: '12', tag: 'Media', title: 'テレビ朝日「ワイド！スクランブル」に出演', short: 'TV出演 ワイド！スクランブル', body: '「今年の世相を4文字で表現」の街頭インタビューで、今年を「毎日全力」と表し、経済の観点から見に行ったケニアのことも話した。', href: '/front-room/#media' },
     ],
   },
 ];
@@ -245,8 +245,20 @@ export const education = [
 ];
 // ---------- メディア（Front room の Media 欄。新しいものを上に） ----------
 // 番組の映像や画面写真は載せない（放送局のものなので）。文字で紹介し、公式の公開ページがあれば url に
-export const media: { date: string; outlet: string; title: string; body: string; url?: string }[] = [
-  { date: '2026.12', outlet: 'テレビ朝日「ワイド！スクランブル」', title: '今年を四字で表すと「毎日全力」', body: '年末の街頭インタビューで、不安は消えないものだと思って1年間を毎日全力で過ごしたこと、経済の観点からケニアという国を見に行ったことを話しました。' },
+export const media: { date: string; outlet: string; title: string; body: string; url?: string; details?: { k: string; v: string }[] }[] = [
+  {
+    date: '2026.12',
+    outlet: 'テレビ朝日「ワイド！スクランブル」ピックアップNEWS',
+    title: '今年を四字で表すと「毎日全力」',
+    body: '「今年の世相を4文字で表現」という特集（最優秀賞は「船渡多難」）の街頭インタビューに、東京大学教養学部2年生として答えました。',
+    details: [
+      { k: '質問', v: '今年1年を四文字で表すと？' },
+      { k: '答え', v: '「毎日全力」（フリップに手書きで）' },
+      { k: '話したこと', v: '「不安は解消されないかなと思って、1年間は毎日全力で生きて」' },
+      { k: 'ケニア', v: '「経済的な観点からケニアという国を見てみたいと思って行った」。現地で撮った写真も、本人提供として紹介されました。' },
+      { k: '撮影', v: '東京・文京区' },
+    ],
+  },
 ];
 
 export const interests = [

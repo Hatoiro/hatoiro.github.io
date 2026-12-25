@@ -33,7 +33,17 @@ const linkedin = socials.find((s) => s.name === 'LinkedIn');
       <section id="media">
         <h2>Media</h2>
         <ul class="cv">
-          {media.map((x) => <li><span class="p">{x.date}</span><div><strong>{x.url ? <a href={x.url}>{x.title} ↗</a> : x.title}</strong><span>{x.outlet}</span><span class="sub">{x.body}</span></div></li>)}
+          {media.map((x) => (
+            <li>
+              <span class="p">{x.date}</span>
+              <div>
+                <strong>{x.url ? <a href={x.url}>{x.title} ↗</a> : x.title}</strong>
+                <span>{x.outlet}</span>
+                <span class="sub">{x.body}</span>
+                {x.details && <dl class="md">{x.details.map((d) => <div><dt>{d.k}</dt><dd>{d.v}</dd></div>)}</dl>}
+              </div>
+            </li>
+          ))}
         </ul>
       </section>
     )}
@@ -57,6 +67,11 @@ const linkedin = socials.find((s) => s.name === 'LinkedIn');
   .intro { max-width: 620px; margin: 24px 0 64px; }
   section { margin-bottom: 56px; scroll-margin-top: 96px; }
   .cv .sub { line-height: 1.7; }
+  .md { margin: 14px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .md div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .md dt { font: 400 11px/1.9 var(--f-mono); letter-spacing: 0.1em; color: var(--muted); }
+  .md dd { margin: 0; font-size: 15px; line-height: 1.7; }
+  @media (max-width: 600px) { .md div { grid-template-columns: 1fr; gap: 2px; } }
   h2 { margin: 0 0 8px; font: 400 12px var(--f-mono); color: var(--red); letter-spacing: 0.14em; text-transform: uppercase; }
   .cv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
   .cv li { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
