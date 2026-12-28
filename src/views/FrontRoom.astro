@@ -4,11 +4,12 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import NextRoom from '../components/NextRoom.astro';
 import { content } from '../data/content';
-import { langOf } from '../i18n';
+import { langOf, t } from '../i18n';
+const T = t(langOf(Astro.url));
 const { profile, experience, education, interests, socials, media } = content(langOf(Astro.url));
 const linkedin = socials.find((s) => s.name === 'LinkedIn');
 ---
-<Base title="Front room" description={`${profile.nameEn} — ${profile.headline}`}>
+<Base pageTitle={T.profileTitle} description={T.profileDesc}>
   <SiteHeader />
   <main id="main" class="wrap page">
     <p class="kicker">Front room — About</p>

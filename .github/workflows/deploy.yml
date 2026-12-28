@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # サイトマップの更新日に、各ファイルの変更日を使うため
       - uses: actions/setup-node@v4
         with:
           node-version: 22

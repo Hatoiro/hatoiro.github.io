@@ -107,12 +107,15 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
     <!-- ===== Cover: each year is an issue. Full screen at first, pulls back into a card on scroll ===== -->
     <section class="cover-stage" aria-label={T.coverLabel} data-cover-stage data-nosnippet>
       <div class="cover-clip dark">
-        {issues.map((iss) => (
+        {issues.map((iss) => {
+          // 大見出し（h1）はページに1つだけ。過去の号は見た目が同じ p にする
+          const Masthead = iss.id === currentIssue ? 'h1' : 'p';
+          return (
           <div class="cover" data-issue-panel={iss.id} data-tone={iss.tone} hidden={iss.id !== currentIssue} style={`--tone:${iss.tone}`}>
             {covers[iss.id] && <img class="cover-bg" src={covers[iss.id]} alt="" />}
             <div class="cover-inner">
               <div class="cover-top"><span>The Haruto Ishiguro Archive</span><span>{iss.kicker}</span></div>
-              <h1 class="masthead">Haruto<br />Ishiguro<span class="masthead-ja">{profile.nameJa}<span>{profile.nameKana}</span></span></h1>
+              <Masthead class="masthead">Haruto<br />Ishiguro<span class="masthead-ja">{profile.nameJa}<span>{profile.nameKana}</span></span></Masthead>
               <ol class="lines">
                 {iss.lines.map((l) => {
                   const to = iss.id === currentIssue ? lineTo[l.k] : undefined;
@@ -122,7 +125,8 @@ const bars = Array.from({ length: 40 }, (_, i) => ({ h: 30 + ((i * 37) % 70), d:
             </div>
             <p class="big-year" aria-hidden="true">{iss.big}</p>
           </div>
-        ))}
+          );
+        })}
         <div class="issue-tabs" role="group" aria-label={T.issuesLabel}>
           <span class="back">Back issues ←</span>
           {issues.map((iss) => (
