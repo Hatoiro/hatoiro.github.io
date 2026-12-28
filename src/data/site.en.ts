@@ -193,6 +193,16 @@ export const hub = {
 };
 
 // ---------- プロフィール ----------
+// The top of the Front room: what a first-time reader should get in 30 seconds
+export const brief = {
+  now: 'Intern at HIRAC FUND (VC) / Second-year economics student, University of Tokyo',
+  summary: 'I go and see things for myself, work out how they work, then build something and put it out there. I keep doing that in three places: venture investing, overseas, and making things.',
+  highlights: [
+    { k: 'Leading people', period: '2026.04 — 06', t: 'Led the renewal of HIRAC FUND’s corporate website', b: 'As an intern, I led the project across several teams, connecting design, the back office and requests from around the firm.', links: [{ l: 'The live site', u: 'https://www.hirac.co.jp/' }] },
+    { k: 'Seeing first-hand', period: '2026.02 / 09', t: 'Studied the EU economy in Paris and saw mobile money in Kenya', b: 'Using M-Pesa in Kenya, I came to read it as a personal account that spread, not a way for shops to take payment. I write up what I learn on note.', links: [{ l: 'What I learned in Kenya', u: '/darkroom/2026_kenya/' }, { l: 'What I learned in Paris', u: '/darkroom/2026_paris/' }, { l: 'Articles', u: '/reading-room/' }] },
+    { k: 'Building and shipping', period: '2026.11 — 12', t: 'Built and released four study tools I wished existed', b: 'Starting with almost no programming experience, I built a lecture follower, film dictation, a mock speaking test and a focus timer that anyone can use.', links: [{ l: 'Lecture Tracker', u: '/lab/lecture-tracker/' }, { l: 'Movie Dictation', u: '/lab/movie-dictation/' }, { l: 'AI Speaking Examiner', u: '/lab/speaking-examiner/' }, { l: 'QUIET FLIGHT', u: '/lab/quiet-flight/' }] },
+  ],
+};
 export const experience = [
   { role: 'Assistant (Internship)', org: 'HIRAC FUND | Money Forward Venture Partners, Inc.', period: '2025.04 — Present', place: 'Tokyo, Japan · On-site' },
 ];

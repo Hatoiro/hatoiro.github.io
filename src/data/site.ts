@@ -234,6 +234,17 @@ export const hub = {
 };
 
 // ---------- プロフィール（LinkedIn と同じ範囲） ----------
+// ---------- Front room のいちばん上（初めて会う人が30秒でつかむ部分） ----------
+// 書くのは、サイトのほかの場所でも確かめられる事実だけ。志望業界は書かない
+export const brief = {
+  now: 'HIRAC FUND（VC）インターン ／ 東京大学 2年・経済',
+  summary: '現場を自分の目で見て、仕組みから考え、形にして公開するところまでやる。投資の現場、海外、ものづくりの3つで、それを続けています。',
+  highlights: [
+    { k: '人を動かす', period: '2026.04 — 06', t: 'HIRAC FUND コーポレートサイトの刷新を主導', b: 'インターンとしてプロジェクトを主導。デザイン、バックオフィス、社内の要望をつなぎ、複数の部署を横断して進めた。', links: [{ l: '公開されたサイト', u: 'https://www.hirac.co.jp/' }] },
+    { k: '現地で考える', period: '2026.02 / 09', t: 'パリで EU 経済を学び、ケニアで電子決済を見た', b: 'ケニアでは M-Pesa を使い、「店の決済手段ではなく、個人の口座として広がった」と読み解いた。考えたことは note で公開。', links: [{ l: 'ケニアの学び', u: '/darkroom/2026_kenya/' }, { l: 'パリの学び', u: '/darkroom/2026_paris/' }, { l: 'note の記事', u: '/reading-room/' }] },
+    { k: '作って届ける', period: '2026.11 — 12', t: '自分が欲しかった学習ツールを、4つ作って公開', b: 'プログラミングはほぼ初めてから。講義を追うアプリ、洋画のディクテーション、スピーキング模試、集中タイマーを、誰でも使える形にした。', links: [{ l: 'Lecture Tracker', u: '/lab/lecture-tracker/' }, { l: 'Movie Dictation', u: '/lab/movie-dictation/' }, { l: 'AI Speaking Examiner', u: '/lab/speaking-examiner/' }, { l: 'QUIET FLIGHT', u: '/lab/quiet-flight/' }] },
+  ],
+};
 export const experience = [
   { role: 'Assistant（Internship）', org: 'HIRAC FUND | Money Forward Venture Partners, Inc.', period: '2025.04 — 現在', place: 'Tokyo, Japan · On-site' },
 ];

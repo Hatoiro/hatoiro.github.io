@@ -4,10 +4,20 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import NextRoom from '../components/NextRoom.astro';
 import { content } from '../data/content';
-import { langOf, t } from '../i18n';
-const T = t(langOf(Astro.url));
-const { profile, experience, education, interests, socials, media } = content(langOf(Astro.url));
-const linkedin = socials.find((s) => s.name === 'LinkedIn');
+import { langOf, t, localize } from '../i18n';
+import { articles } from '../data/reading';
+import episodes from '../data/episodes.json';
+const lang = langOf(Astro.url);
+const T = t(lang);
+const href = (u: string) => (u.startsWith('/') ? localize(lang, u) : u);
+const { profile, experience, education, interests, socials, media, brief } = content(lang);
+const contacts = ['LinkedIn', 'GitHub', 'note'].map((n) => socials.find((s) => s.name === n)).filter((s) => !!s);
+// 数はビルドのたびに実際の件数から出す。取れなかったとき（0件）は出さない
+const stats = [
+  { n: brief.highlights[2].links.length, u: T.unitTools, l: T.statTools },
+  { n: (episodes as unknown[]).length, u: T.unitEps, l: T.statEps },
+  { n: articles.length, u: T.unitNotes, l: T.statNotes },
+].filter((x) => x.n > 0);
 ---
 <Base pageTitle={T.profileTitle} description={T.profileDesc}>
   <SiteHeader />
@@ -15,9 +25,28 @@ const linkedin = socials.find((s) => s.name === 'LinkedIn');
     <p class="kicker">Front room — About</p>
     <h1 class="name">{profile.nameJa}<span>{profile.nameEn}</span></h1>
     <p class="kana">{profile.nameKana}</p>
-    <p class="headline">{profile.headline} · {profile.location}</p>
-    <p class="intro">{profile.intro}</p>
+    <p class="headline">{brief.now}</p>
+    <p class="intro">{brief.summary}</p>
+    <p class="contacts">
+      {contacts.map((c, i) => <a class={`btn${i === 0 ? ' solid' : ''}`} href={c.url} rel="me noopener">{c.name} ↗</a>)}
+      <button type="button" class="btn" data-print>{T.savePdf}</button>
+    </p>
+    <p class="print-only">{contacts.map((c) => c.url.replace('https://www.', '').replace('https://', '').replace(/\/$/, '')).join('  ·  ')}  ·  hatoiro.github.io</p>
 
+    <section>
+      <h2>Highlights</h2>
+      <ol class="hl">
+        {brief.highlights.map((x) => (
+          <li>
+            <p class="hk"><b>{x.k}</b><span>{x.period}</span></p>
+            <h3>{x.t}</h3>
+            <p class="hb">{x.b}</p>
+            <p class="hlinks">{x.links.map((l) => <a href={href(l.u)}>{l.l} {l.u.startsWith('/') ? '→' : '↗'}</a>)}</p>
+          </li>
+        ))}
+      </ol>
+      <dl class="stats">{stats.map((x) => <div><dt>{x.l}</dt><dd>{x.n}<small>{x.u}</small></dd></div>)}</dl>
+    </section>
     <section>
       <h2>Experience</h2>
       <ul class="cv">
@@ -41,31 +70,62 @@ const linkedin = socials.find((s) => s.name === 'LinkedIn');
                 <strong>{x.url ? <a href={x.url}>{x.title} ↗</a> : x.title}</strong>
                 <span>{x.outlet}</span>
                 <span class="sub">{x.body}</span>
-                {x.details && <dl class="md">{x.details.map((d) => <div><dt>{d.k}</dt><dd>{d.v}</dd></div>)}</dl>}
+                {x.details && <details><summary>{T.moreDetail}</summary><dl class="md">{x.details.map((d) => <div><dt>{d.k}</dt><dd>{d.v}</dd></div>)}</dl></details>}
               </div>
             </li>
           ))}
         </ul>
       </section>
     )}
-    <section>
+    <section class="interests">
       <h2>Interests</h2>
       <ul class="cv">
         {interests.map((x) => <li><span class="p">{x.t}</span><div><span>{x.s}</span></div></li>)}
       </ul>
     </section>
-    {linkedin && <p><a class="btn solid" href={linkedin.url} rel="me noopener">LinkedIn ↗</a></p>}
   </main>
   <NextRoom to="room" />
   <SiteFooter />
 </Base>
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
 <style>
   .page { padding-block: clamp(64px, 9vw, 112px); max-width: 960px; }
   .name { margin: 12px 0 0; font-size: clamp(52px, 9vw, 96px); font-weight: var(--w-black); line-height: 1; letter-spacing: 0.06em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; }
   .kana { margin: 10px 0 0; font: 400 13px var(--f-mono); letter-spacing: 0.2em; color: var(--muted); }
   .name span { font: italic 400 clamp(28px, 4.5vw, 44px) var(--f-serif); letter-spacing: 0; }
   .headline { margin: 18px 0 0; font-weight: var(--w-bold); }
-  .intro { max-width: 620px; margin: 24px 0 64px; }
+  .intro { max-width: 680px; margin: 14px 0 0; font-size: 17px; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 56px; }
+  .print-only { display: none; }
+  .hl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+  .hl li { display: flex; flex-direction: column; padding: 18px 22px 22px; border-left: 1px solid var(--line); }
+  .hl li:first-child { padding-left: 0; border-left: 0; }
+  .hl li:last-child { padding-right: 0; }
+  .hk { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; margin: 0; font-size: 13px; }
+  .hk b { color: var(--red); }
+  .hk span { font: 400 12px/1.8 var(--f-mono); color: var(--muted); }
+  .hl h3 { margin: 10px 0 0; font-size: 19px; line-height: 1.5; font-weight: var(--w-bold); text-wrap: pretty; }
+  .hb { margin: 8px 0 14px; font-size: 14px; line-height: 1.8; }
+  .hlinks { display: flex; flex-wrap: wrap; gap: 0 16px; margin: auto 0 0; font-size: 13px; }
+  .hlinks a { padding-block: 5px; text-decoration-color: var(--line); text-underline-offset: 4px; }
+  .hlinks a:hover { color: var(--red); }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px 44px; margin: 0; padding: 16px 0; border-block: 1px solid var(--line); }
+  .stats div { display: flex; align-items: baseline; gap: 10px; }
+  .stats dt { font-size: 13px; color: var(--muted); }
+  .stats dd { margin: 0; font: 400 34px/1 var(--f-display); }
+  .stats small { margin-left: 3px; font: 400 13px var(--font); }
+  details { margin-top: 8px; }
+  summary { width: fit-content; padding-block: 6px; font-size: 13px; cursor: pointer; }
+  summary:hover { color: var(--red); }
+  @media (max-width: 760px) {
+    .hl { grid-template-columns: 1fr; }
+    .hl li, .hl li:first-child, .hl li:last-child { padding: 18px 0; border-left: 0; }
+    .hl li + li { border-top: 1px solid var(--line); }
+    .stats { gap: 10px 26px; }
+    .stats div { flex-direction: column-reverse; gap: 4px; }
+  }
   section { margin-bottom: 56px; scroll-margin-top: 96px; }
   .cv .sub { line-height: 1.7; }
   .md { margin: 14px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
@@ -80,4 +140,24 @@ const linkedin = socials.find((s) => s.name === 'LinkedIn');
   .cv li > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px; }
   .cv strong { font-size: 18px; }
   .cv .sub { font-size: 13px; color: var(--muted); }
+  /* 印刷・PDF：A4 で1枚に収まる大きさにする */
+  @media print {
+    .page { padding: 0; max-width: none; font-size: 10pt; }
+    .kicker, .contacts, .hlinks, details { display: none; }
+    .print-only { display: block; margin: 6px 0 14px; font: 400 8pt var(--f-mono); }
+    .name { font-size: 28pt; margin: 0; } .name span { font-size: 17pt; }
+    .kana { margin-top: 4px; font-size: 8pt; } .headline { margin-top: 8px; }
+    .intro { max-width: none; margin-top: 4px; font-size: 10pt; line-height: 1.6; }
+    section { margin-bottom: 11px; }
+    h2 { margin-bottom: 4px; font-size: 9pt; }
+    .hl { grid-template-columns: repeat(3, 1fr); }
+    .hl li, .hl li:first-child, .hl li:last-child { padding: 8px 10px; border-top: 0; }
+    .hl h3 { margin-top: 4px; font-size: 11pt; } .hb { margin: 4px 0 0; font-size: 9pt; line-height: 1.6; }
+    .hk { font-size: 8.5pt; } .hk span { font-size: 8pt; }
+    .stats { padding: 6px 0; } .stats dd { font-size: 16pt; } .stats div { flex-direction: row; }
+    .cv li { padding: 5px 0; flex-wrap: nowrap; } .cv .p { flex-basis: 170px; font-size: 8.5pt; }
+    .interests .cv { display: flex; flex-wrap: wrap; gap: 0 22px; padding-top: 4px; }
+    .interests .cv li { gap: 6px; padding: 2px 0; border: 0; } .interests .cv .p, .interests .cv li > div { flex: none; }
+    .cv strong { font-size: 10.5pt; } .cv li > div { line-height: 1.45; } .cv .sub { display: none; }
+  }
 </style>
